@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AegisERP — Interview Preparation Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --primary: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --accent: #6366f1;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --dark: #0f172a;
+    --dark2: #1e293b;
+    --dark3: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 11pt;
+    line-height: 1.65;
+    color: var(--dark);
+    background: var(--white);
+  }
+
+  /* COVER PAGE */
+  .cover {
+    height: 100vh;
+    min-height: 900px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    background: rgba(59,130,246,0.2);
+    border: 1px solid rgba(59,130,246,0.4);
+    color: #93c5fd;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .cover h1 {
+    font-size: 48pt;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .cover h1 span { color: #60a5fa; }
+
+  .cover-subtitle {
+    font-size: 16pt;
+    color: #94a3b8;
+    font-weight: 400;
+    margin-bottom: 50px;
+  }
+
+  .cover-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #6366f1);
+    border-radius: 2px;
+    margin: 0 auto 50px;
+  }
+
+  .cover-stats {
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cover-stat {
+    text-align: center;
+  }
+
+  .cover-stat-num {
+    font-size: 28pt;
+    font-weight: 800;
+    color: #60a5fa;
+    line-height: 1;
+  }
+
+  .cover-stat-label {
+    font-size: 9pt;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  .cover-footer {
+    position: absolute;
+    bottom: 40px;
+    font-size: 9pt;
+    color: #475569;
+  }
+
+  /* PAGE LAYOUT */
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 50px 60px;
+  }
+
+  @media print {
+    .page { padding: 30px 40px; }
+    .cover { height: 100vh; }
+    .page-break { page-break-before: always; }
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .section-num {
+    width: 32px; height: 32px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11pt;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--dark2);
+    margin: 24px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h3::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+
+  h4 {
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: var(--dark3);
+    margin: 16px 0 8px;
+  }
+
+  p { margin-bottom: 10px; color: #334155; }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-left: 4px solid;
+  }
+
+  .callout-title {
+    font-weight: 700;
+    font-size: 9.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  .callout p { margin: 0; font-size: 10pt; }
+
+  .callout.blue   { background: #eff6ff; border-color: #3b82f6; }
+  .callout.green  { background: #f0fdf4; border-color: #10b981; }
+  .callout.orange { background: #fffbeb; border-color: #f59e0b; }
+  .callout.red    { background: #fef2f2; border-color: #ef4444; }
+  .callout.purple { background: #faf5ff; border-color: #8b5cf6; }
+
+  .callout.blue   .callout-title { color: #1d4ed8; }
+  .callout.green  .callout-title { color: #065f46; }
+  .callout.orange .callout-title { color: #92400e; }
+  .callout.red    .callout-title { color: #991b1b; }
+  .callout.purple .callout-title { color: #6d28d9; }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 9.5pt;
+  }
+
+  thead th {
+    background: #1e293b;
+    color: white;
+    padding: 9px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 9pt;
+    letter-spacing: 0.03em;
+  }
+
+  thead th:first-child { border-radius: 6px 0 0 0; }
+  thead th:last-child  { border-radius: 0 6px 0 0; }
+
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  tbody tr:hover { background: #eff6ff; }
+
+  td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    color: #334155;
+  }
+
+  td strong { color: #0f172a; }
+
+  /* CODE BLOCKS */
+  code {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 8.5pt;
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #c2410c;
+  }
+
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 16px 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 12px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    line-height: 1.7;
+  }
+
+  pre .kw  { color: #93c5fd; }
+  pre .str { color: #86efac; }
+  pre .cmt { color: #475569; font-style: italic; }
+  pre .num { color: #fca5a5; }
+  pre .fn  { color: #fde68a; }
+
+  /* LISTS */
+  ul, ol {
+    padding-left: 20px;
+    margin: 8px 0 12px;
+  }
+
+  li {
+    margin-bottom: 5px;
+    color: #334155;
+    font-size: 10.5pt;
+  }
+
+  li strong { color: #0f172a; }
+
+  /* BADGES / TAGS */
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 8pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .tag-blue   { background: #dbeafe; color: #1e40af; }
+  .tag-green  { background: #d1fae5; color: #065f46; }
+  .tag-red    { background: #fee2e2; color: #991b1b; }
+  .tag-orange { background: #fed7aa; color: #92400e; }
+  .tag-purple { background: #ede9fe; color: #5b21b6; }
+  .tag-gray   { background: #f1f5f9; color: #475569; }
+
+  /* GRID CARDS */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+
+  .mini-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .mini-card h4 {
+    margin: 0 0 6px;
+    font-size: 10pt;
+    color: var(--primary-dark);
+  }
+
+  .mini-card p { margin: 0; font-size: 9.5pt; }
+
+  /* FLOW DIAGRAM */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+    padding: 14px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .flow-step {
+    background: var(--primary);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 9pt;
+    font-weight: 600;
+  }
+
+  .flow-arrow {
+    color: #94a3b8;
+    font-size: 14pt;
+    font-weight: 300;
+  }
+
+  /* Q&A SECTION */
+  .qa-item {
+    margin: 16px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .qa-q {
+    background: #1e293b;
+    color: #f1f5f9;
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 10.5pt;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .qa-q-num {
+    background: var(--primary);
+    color: white;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8pt;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .qa-a {
+    background: #fafafa;
+    padding: 12px 16px 12px 28px;
+    font-size: 10pt;
+    color: #334155;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .qa-a ul { margin: 6px 0; }
+
+  /* ENDPOINT TABLE */
+  .endpoint-method {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 8pt;
+    font-weight: 700;
+    font-family: monospace;
+  }
+
+  .method-get    { background: #d1fae5; color: #065f46; }
+  .method-post   { background: #dbeafe; color: #1e40af; }
+  .method-put    { background: #fed7aa; color: #92400e; }
+  .method-delete { background: #fee2e2; color: #991b1b; }
+
+  /* ARCHITECTURE BOX */
+  .arch-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 14px 0;
+  }
+
+  .arch-tier {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .arch-tier:last-child { border-bottom: none; }
+
+  .arch-tier-label {
+    background: var(--primary);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 8pt;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .arch-tier-label.t2 { background: #6366f1; }
+  .arch-tier-label.t3 { background: #10b981; }
+  .arch-tier-label.t4 { background: #f59e0b; }
+
+  .arch-tier-content { font-size: 9.5pt; color: #334155; }
+
+  /* SECURITY CHAIN */
+  .chain-block {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 8px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    color: #065f46;
+  }
+
+  /* PAGE NUMBER */
+  @page { margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     COVER PAGE
+═══════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-badge">Interview Preparation Guide</div>
+  <h1>Aegis<span>ERP</span></h1>
+  <div class="cover-subtitle">Complete Technical Reference for Your Interview</div>
+  <div class="cover-divider"></div>
+  <div class="cover-stats">
+    <div class="cover-stat">
+      <div class="cover-stat-num">3,933</div>
+      <div class="cover-stat-label">Lines of Backend Code</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-num">27</div>
+      <div class="cover-stat-label">REST API Endpoints</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-num">15</div>
+      <div class="cover-stat-label">Database Collections</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-num">22</div>
+      <div class="cover-stat-label">Automated Tests</div>
+    </div>
+  </div>
+  <div class="cover-footer">October 2026 &nbsp;·&nbsp; Full-Stack Enterprise ERP Platform</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 1: WHAT IS AEGISERP
+═══════════════════════════════════════════════ -->
+<div class="page">
+
+<div class="section-header">
+  <div class="section-num">1</div>
+  <h2>What Is AegisERP — The Elevator Pitch</h2>
+</div>
+
+<div class="callout blue">
+  <div class="callout-title">💡 One-Liner to Say in the Interview</div>
+  <p><strong>AegisERP is a full-stack, enterprise-grade ERP platform I built entirely from scratch — zero frameworks, zero dependencies — using PowerShell on the backend and Vanilla JavaScript on the frontend, with production-ready security, a dual-database architecture (JSON and PostgreSQL), and a full automated testing suite covering 22 test cases.</strong></p>
+</div>
+
+<h3>Why I Built It This Way</h3>
+<p>Instead of using off-the-shelf frameworks, I deliberately built every layer myself — the HTTP server, the router, the ORM-like repository pattern, the cryptography, the session management — to deeply understand how enterprise systems work under the hood. This approach forced me to solve real engineering problems like atomic file writes, timing side-channel attacks, audit log immutability, and multi-tenant data isolation.</p>
+
+<h3>What It Does</h3>
+<p>AegisERP handles the core operations of a business across 8 functional modules:</p>
+
+<div class="grid-2">
+  <div class="mini-card">
+    <h4>👥 Human Resources</h4>
+    <p>Employee roster, daily attendance with geofence clock, leave application & approval workflow, payroll calculator</p>
+  </div>
+  <div class="mini-card">
+    <h4>📦 Inventory & Warehouse</h4>
+    <p>SKU-based stock management, low-stock alerts, stock movement history, vendor referential integrity</p>
+  </div>
+  <div class="mini-card">
+    <h4>💰 Finance & Accounting</h4>
+    <p>Double-entry general ledger, invoice generation, accounts receivable automation, P&amp;L view</p>
+  </div>
+  <div class="mini-card">
+    <h4>🤝 CRM</h4>
+    <p>Customer database, vendor/supplier management, contact directory</p>
+  </div>
+  <div class="mini-card">
+    <h4>🏗️ Asset Management</h4>
+    <p>Corporate asset register, straight-line depreciation calculator, lifecycle tracking</p>
+  </div>
+  <div class="mini-card">
+    <h4>🔐 Security & Audit</h4>
+    <p>Cryptographic hash-chained audit trail, tamper detection, backup/restore with checksum validation</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 2: ARCHITECTURE
+═══════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num">2</div>
+  <h2>Architecture — The Four-Tier System</h2>
+</div>
+
+<div class="arch-box">
+  <div class="arch-tier">
+    <div class="arch-tier-label">Tier 1</div>
+    <div class="arch-tier-content">
+      <strong>Presentation Tier</strong> — <code>index.html</code> + <code>app.js</code> + 9 ES6 Module files<br>
+      Single-Page Application (SPA). No React, no Vue — pure Vanilla JS with dynamic <code>import()</code>. Has an offline queue using browser IndexedDB when the server is unreachable.
+    </div>
+  </div>
+  <div class="arch-tier">
+    <div class="arch-tier-label t2">Tier 2</div>
+    <div class="arch-tier-content">
+      <strong>Transport &amp; Security Tier</strong> — Nginx (production) + <code>System.Net.HttpListener</code> (server.ps1)<br>
+      TLS 1.3 termination, HTTP/2, rate limiting (10 req/sec per IP at Nginx + 100 req/min per IP at app level), security headers, path traversal protection, CORS.
+    </div>
+  </div>
+  <div class="arch-tier">
+    <div class="arch-tier-label t3">Tier 3</div>
+    <div class="arch-tier-content">
+      <strong>Business Logic Tier</strong> — All inside <code>server.ps1</code> (3,933 lines)<br>
+      Authentication, RBAC, TOTP MFA, cryptographic audit chaining, payroll calculation, depreciation simulation, attendance geofence, referential integrity validation.
+    </div>
+  </div>
+  <div class="arch-tier">
+    <div class="arch-tier-label t4">Tier 4</div>
+    <div class="arch-tier-content">
+      <strong>Data Access &amp; Storage Tier</strong> — Repository Pattern with two backends<br>
+      <strong>JSON mode (default):</strong> Atomic temp-file swap + per-collection mutex locks.<br>
+      <strong>PostgreSQL mode:</strong> Npgsql ADO.NET driver, UPSERT pattern, FK constraints, full ACID transactions.
+    </div>
+  </div>
+</div>
+
+<h3>Tech Stack Summary</h3>
+<table>
+  <thead><tr><th>Layer</th><th>Technology</th><th>Why This Choice</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Backend Runtime</strong></td><td>PowerShell 5.1+</td><td>Zero-dependency, built into Windows, full .NET access</td></tr>
+    <tr><td><strong>HTTP Server</strong></td><td>System.Net.HttpListener (.NET)</td><td>Built-in .NET class, no external web server needed</td></tr>
+    <tr><td><strong>Primary Storage</strong></td><td>JSON files (atomic writes)</td><td>Zero setup, portable, human-readable for dev</td></tr>
+    <tr><td><strong>Production DB</strong></td><td>PostgreSQL 15 (Npgsql driver)</td><td>ACID, FK constraints, indexing, scalability</td></tr>
+    <tr><td><strong>Frontend</strong></td><td>Vanilla HTML5 + ES6 + CSS</td><td>No build step, no framework overhead</td></tr>
+    <tr><td><strong>Reverse Proxy</strong></td><td>Nginx</td><td>TLS 1.3, HTTP/2, rate limiting, gzip compression</td></tr>
+    <tr><td><strong>Containerization</strong></td><td>Docker + docker-compose</td><td>Reproducible environments, 3-service stack</td></tr>
+  </tbody>
+</table>
+
+<h3>Repository Pattern — Key Design Decision</h3>
+<p>I implemented the <strong>Repository Pattern</strong> — a design pattern that decouples business logic from the database. Both <code>JsonRepository</code> and <code>PostgreSqlRepository</code> implement the same interface:</p>
+<pre>GetCollection(name)          → object[]
+SaveCollection(name, data[])
+ExecuteTransaction(block)</pre>
+<p>This means I can switch from JSON files to PostgreSQL by changing a single environment variable (<code>AEGIS_STORAGE_ENGINE=postgres</code>) without changing a single line of application code. That's the power of abstraction.</p>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 3: SECURITY MODEL
+═══════════════════════════════════════════════ -->
+<div class="page page-break">
+
+<div class="section-header">
+  <div class="section-num">3</div>
+  <h2>Security Model — The Most Important Section</h2>
+</div>
+
+<div class="callout orange">
+  <div class="callout-title">⚡ Interviewer Focus Area</div>
+  <p>Security is the most technically impressive part of this project. Know every detail below. Interviewers will dig deep here.</p>
+</div>
+
+<h3>3.1 — Password Hashing (PBKDF2)</h3>
+<p><strong>What I use:</strong> PBKDF2-HMAC-SHA256 with <strong>600,000 iterations</strong> (the OWASP 2023 recommendation).</p>
+
+<div class="flow">
+  <div class="flow-step">User Password</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">+ Random Salt (16 bytes)</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">PBKDF2 × 600,000</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">32-byte hash (64-char hex)</div>
+</div>
+
+<p><strong>Automatic Legacy Migration:</strong> Old accounts used simple SHA-256. When a legacy user logs in successfully, the system <em>transparently</em> upgrades their password to PBKDF2 and sets <code>hash_type = "pbkdf2"</code> — without the user knowing anything changed.</p>
+
+<div class="callout green">
+  <div class="callout-title">✅ Why PBKDF2 Over bcrypt/MD5?</div>
+  <p>PBKDF2 is NIST-approved, FIPS-compliant, and the 600,000 iterations make brute-force attacks computationally expensive. MD5/SHA256 alone are fast — an attacker with a GPU can try billions per second. PBKDF2 limits this to a few hundred per second.</p>
+</div>
+
+<h3>3.2 — Timing Attack Prevention (Constant-Time Comparison)</h3>
+<p>A classic vulnerability: if your code does <code>if (hash == storedHash) return true</code>, an attacker can measure how long the response takes — a longer response means more characters matched. This leaks information.</p>
+<p><strong>My solution:</strong> Constant-time comparison that always takes the same time regardless of where strings differ:</p>
+<pre><span class="cmt"># XOR each character, accumulate result — never short-circuit</span>
+$result = 0
+<span class="kw">for</span> ($i = 0; $i -lt $HashA.Length; $i++) {
+    $result = $result <span class="kw">-bor</span> ([int]$HashA[$i] <span class="kw">-bxor</span> [int]$HashB[$i])
+}
+<span class="kw">return</span> ($result -eq 0)  <span class="cmt"># Only true if ALL characters matched</span></pre>
+<p><strong>Also:</strong> For non-existent usernames, I run a <em>dummy PBKDF2 computation</em> so the response time is identical to a real failed login — preventing user enumeration via timing.</p>
+
+<h3>3.3 — Brute-Force Protection (Progressive Lockout)</h3>
+<table>
+  <thead><tr><th>Failed Attempts</th><th>Lockout Duration</th><th>Formula</th></tr></thead>
+  <tbody>
+    <tr><td>1 – 4</td><td>No lockout</td><td>—</td></tr>
+    <tr><td><strong>5</strong></td><td><strong>15 minutes</strong></td><td>15 × 2^(5-5) = 15</td></tr>
+    <tr><td><strong>6</strong></td><td><strong>30 minutes</strong></td><td>15 × 2^(6-5) = 30</td></tr>
+    <tr><td><strong>7</strong></td><td><strong>60 minutes</strong></td><td>15 × 2^(7-5) = 60</td></tr>
+    <tr><td><strong>8+</strong></td><td><strong>120 minutes (cap)</strong></td><td>min(15 × 2^(n-5), 120)</td></tr>
+  </tbody>
+</table>
+<p>The same lockout logic applies to MFA code failures — even TOTP brute force is protected.</p>
+
+<h3>3.4 — TOTP Multi-Factor Authentication (RFC 6238)</h3>
+<p>I implemented TOTP completely from scratch in PowerShell — no libraries. Here's how it works:</p>
+
+<table>
+  <thead><tr><th>Step</th><th>What Happens</th></tr></thead>
+  <tbody>
+    <tr><td>1. Enroll</td><td>Generate 20-byte random Base32 secret. Generate 10 recovery codes. Encrypt both with Windows DPAPI. Store encrypted values in database. Return QR code URL to user.</td></tr>
+    <tr><td>2. Login</td><td>Password verified → server creates 5-minute <code>PendingMfa</code> challenge with a GUID token → returns <code>202 Accepted</code> with mfaToken</td></tr>
+    <tr><td>3. Verify</td><td>User submits TOTP code from authenticator app → server decrypts TOTP secret → computes HMAC-SHA1 over the 30-second time window → validates. Accepts ±30 second drift.</td></tr>
+    <tr><td>4. Recovery</td><td>If user lost their phone, they can use one of the 10 recovery codes. Each code is single-use (removed from database after use).</td></tr>
+  </tbody>
+</table>
+
+<div class="callout purple">
+  <div class="callout-title">🔢 How TOTP Math Works</div>
+  <p><strong>Counter</strong> = floor(UnixTimestamp / 30)  &nbsp;→&nbsp;  8-byte big-endian bytes<br>
+  <strong>HMAC</strong> = HMAC-SHA1(secret_bytes, counter_bytes)<br>
+  <strong>Offset</strong> = last nibble of HMAC (last_byte &amp; 0xF)<br>
+  <strong>Code</strong> = (HMAC[offset..offset+3] &amp; 0x7FFFFFFF) % 1,000,000 = 6-digit OTP</p>
+</div>
+
+<h3>3.5 — Cryptographic Audit Trail (Blockchain-Style Hash Chain)</h3>
+<p>Every action in the system (logins, data changes, failures) is logged with a <strong>cryptographic hash chain</strong> — similar to how blockchain works. You cannot tamper with old logs without detection.</p>
+
+<div class="chain-block">
+Entry #1: hash = SHA256("id1|timestamp|userId|...|0000000000...0")
+Entry #2: hash = SHA256("id2|timestamp|userId|...|&lt;hash_of_entry_1&gt;")
+Entry #3: hash = SHA256("id3|timestamp|userId|...|&lt;hash_of_entry_2&gt;")
+</div>
+
+<p><strong>Tamper detection:</strong> <code>POST /api/audit/verify</code> recomputes every hash and checks:</p>
+<ul>
+  <li><strong>Field mutation</strong>: computed hash ≠ stored hash → record was edited</li>
+  <li><strong>Deletion/insertion</strong>: <code>previousHash</code> mismatch → chain was broken</li>
+</ul>
+<p><strong>Append-only enforcement:</strong> The repository layer throws exceptions if code tries to DELETE or MUTATE existing audit log entries — even from inside the application itself.</p>
+
+<h3>3.6 — Session Management</h3>
+<table>
+  <thead><tr><th>Feature</th><th>Implementation</th></tr></thead>
+  <tbody>
+    <tr><td>Token format</td><td>128-bit GUID (<code>[Guid]::NewGuid()</code>) — cryptographically random</td></tr>
+    <tr><td>Transport</td><td><code>Authorization: Bearer &lt;token&gt;</code> header OR <code>session_token</code> HttpOnly cookie</td></tr>
+    <tr><td>Expiry</td><td>1 hour — but <strong>sliding window</strong>: resets to +1hr on every authenticated API call</td></tr>
+    <tr><td>Stored data</td><td>userId, username, role, tenantId, issuedAt, lastActivity, deviceMetadata (User-Agent), ipAddress, revoked flag</td></tr>
+    <tr><td>Password change</td><td>Automatically revokes ALL other active sessions (security rotation)</td></tr>
+    <tr><td>Remote revocation</td><td>User can list all their active sessions and kill any of them remotely</td></tr>
+    <tr><td>Corruption recovery</td><td>If sessions.json is corrupted, it auto-moves to <code>sessions.json.corrupted_&lt;timestamp&gt;</code> and starts fresh</td></tr>
+  </tbody>
+</table>
+
+<h3>3.7 — HTTP Security Headers (Every Response)</h3>
+<table>
+  <thead><tr><th>Header</th><th>Value</th><th>What It Prevents</th></tr></thead>
+  <tbody>
+    <tr><td><code>X-Content-Type-Options</code></td><td>nosniff</td><td>MIME-type sniffing attacks</td></tr>
+    <tr><td><code>X-Frame-Options</code></td><td>DENY</td><td>Clickjacking (iframe embedding)</td></tr>
+    <tr><td><code>X-XSS-Protection</code></td><td>1; mode=block</td><td>Reflected XSS (legacy browsers)</td></tr>
+    <tr><td><code>Content-Security-Policy</code></td><td>default-src 'self'; script-src 'self'</td><td>Injected scripts, data exfiltration</td></tr>
+    <tr><td><code>Cache-Control</code></td><td>no-store, no-cache</td><td>Sensitive data cached in browser/proxy</td></tr>
+    <tr><td><code>Strict-Transport-Security</code></td><td>max-age=31536000 (Nginx)</td><td>SSL stripping attacks</td></tr>
+  </tbody>
+</table>
+
+<h3>3.8 — RBAC (Role-Based Access Control)</h3>
+<table>
+  <thead><tr><th>Role</th><th>What They Can Do</th></tr></thead>
+  <tbody>
+    <tr><td><span class="tag tag-red">Super-Admin</span></td><td>Everything. Create tenants, restore database, view all audit logs globally, manage all users</td></tr>
+    <tr><td><span class="tag tag-orange">Admin</span></td><td>All tenant operations. Backup database, view audit summary and verify chain integrity</td></tr>
+    <tr><td><span class="tag tag-blue">Manager</span></td><td>Add employees, approve leaves, add inventory, create assets, add ledger entries</td></tr>
+    <tr><td><span class="tag tag-gray">Employee</span></td><td>Read-only on most data. Can check in/out, submit leave requests</td></tr>
+  </tbody>
+</table>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 4: DATABASE SCHEMA
+═══════════════════════════════════════════════ -->
+<div class="page page-break">
+
+<div class="section-header">
+  <div class="section-num">4</div>
+  <h2>Database — Schema, Storage & Data Model</h2>
+</div>
+
+<h3>4.1 — All 15 Collections / Tables</h3>
+<table>
+  <thead><tr><th>#</th><th>Collection</th><th>Storage Path</th><th>Key Fields</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><strong>tenants</strong></td><td>database/tenants.json</td><td>id, name, status, subscription_plan</td></tr>
+    <tr><td>2</td><td><strong>users</strong></td><td>database/users.json</td><td>id, username, password_hash, salt, role, tenant_ids[], mfa_enabled, hash_type</td></tr>
+    <tr><td>3</td><td><strong>sessions</strong></td><td>app_data/sessions.json</td><td>session_id, user_id, role, expiration_time, revoked</td></tr>
+    <tr><td>4</td><td><strong>employees</strong></td><td>app_data/employees.json</td><td>id, name, email, department, salary, joining_date, tenant_id</td></tr>
+    <tr><td>5</td><td><strong>attendance</strong></td><td>app_data/attendance.json</td><td>employee_id, date, check_in, check_out, check_in_ip, status (Present/Late)</td></tr>
+    <tr><td>6</td><td><strong>leaves</strong></td><td>app_data/leaves.json</td><td>employee_id, start_date, end_date, type, status (Pending/Approved/Rejected)</td></tr>
+    <tr><td>7</td><td><strong>inventory</strong></td><td>app_data/inventory.json</td><td>sku (unique per tenant), quantity, min_alert_threshold, vendor_id (FK)</td></tr>
+    <tr><td>8</td><td><strong>vendors</strong></td><td>app_data/vendors.json</td><td>id (VND-XXXXXXXX), name, company, status</td></tr>
+    <tr><td>9</td><td><strong>customers</strong></td><td>app_data/customers.json</td><td>id (cust-XXXXXXXX), name, email, phone, address</td></tr>
+    <tr><td>10</td><td><strong>invoices</strong></td><td>app_data/invoices.json</td><td>invoice_number (INV-date-seq), customer_name (FK-validated), amount, tax, items[]</td></tr>
+    <tr><td>11</td><td><strong>assets</strong></td><td>app_data/assets.json</td><td>cost, salvage_value, life_years, current_value, depreciation_method</td></tr>
+    <tr><td>12</td><td><strong>settings</strong></td><td>app_data/settings.json</td><td>approval_threshold_purchase, require_supervisor_leave_appr, tax_rate_default</td></tr>
+    <tr><td>13</td><td><strong>audit_logs</strong></td><td>app_data/audit_logs.json</td><td>timestamp, action, entity_type, entity_id, hash, previous_hash (chained)</td></tr>
+    <tr><td>14</td><td><strong>ledger</strong></td><td>app_data/ledger.json</td><td>account, debit, credit, ref_type, ref_id (double-entry)</td></tr>
+    <tr><td>15</td><td><strong>stock_movements</strong></td><td>app_data/stock_movements.json</td><td>product_id, change_qty, type (IN/OUT), auto-created on inventory changes</td></tr>
+  </tbody>
+</table>
+
+<h3>4.2 — JSON File Write Durability (Atomic Write Pattern)</h3>
+<p>Every JSON write follows this bulletproof pattern to prevent data corruption:</p>
+
+<div class="flow">
+  <div class="flow-step">1. Serialize to JSON</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">2. Write to .tmp file</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">3. Parse .tmp (validate)</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">4. File.Replace(tmp → target, backup.bak)</div>
+</div>
+
+<p>The <code>File.Replace()</code> call is a single atomic OS operation. Either it succeeds completely, or the original file is untouched. The <code>.bak</code> file gives you one-step rollback.</p>
+
+<h3>4.3 — Multi-Tenant Data Isolation</h3>
+<p>Every collection has a <code>tenantId</code> field. Every API controller automatically injects <code>$session.TenantId</code> into all database reads and writes. A Manager at Tenant A literally cannot read, modify, or reference data from Tenant B — enforced at the code level, not just at the UI.</p>
+<p><strong>Referential integrity is also tenant-scoped:</strong> A <code>vendor_id</code> on an inventory item must exist <em>and</em> belong to the same tenant. Cross-tenant references are blocked with <code>400 Bad Request</code>.</p>
+
+<h3>4.4 — PostgreSQL Schema Highlights</h3>
+<ul>
+  <li><strong>12 performance indexes</strong> created automatically on startup (e.g., <code>idx_audit_logs_tenant_timestamp</code>)</li>
+  <li><strong>UPSERT pattern</strong>: <code>INSERT ... ON CONFLICT (id) DO UPDATE SET ...</code></li>
+  <li><strong>CASCADE DELETE</strong>: Deleting a tenant cascades to all its employees, inventory, etc.</li>
+  <li><strong>SERIAL column</strong> on <code>audit_logs</code>: guarantees ordering even if timestamps collide</li>
+  <li><strong>Full ACID transactions</strong>: <code>BEGIN / COMMIT / ROLLBACK</code> via <code>ExecuteTransaction()</code></li>
+  <li><strong>Auto-migration</strong>: If you start in PostgreSQL mode with an empty DB, it automatically migrates all JSON data into PostgreSQL and validates record counts</li>
+</ul>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 5: API ENDPOINTS
+═══════════════════════════════════════════════ -->
+<div class="page page-break">
+
+<div class="section-header">
+  <div class="section-num">5</div>
+  <h2>API Endpoints — Complete Reference</h2>
+</div>
+
+<h3>Authentication Endpoints (Public + Protected)</h3>
+<table>
+  <thead><tr><th>Method</th><th>Path</th><th>Auth</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/auth/login</code></td><td>No</td><td>Login. Returns token OR 202+mfaToken if MFA on</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/auth/mfa</code></td><td>No</td><td>Submit TOTP code to complete MFA challenge</td></tr>
+    <tr><td><span class="endpoint-method method-get">GET</span></td><td><code>/api/auth/session</code></td><td>Yes</td><td>Get current session info (username, role, tenantId)</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/auth/logout</code></td><td>Yes</td><td>Revoke current session</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/auth/password/change</code></td><td>Yes</td><td>Change password → revokes all other sessions</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/auth/mfa/toggle</code></td><td>Yes</td><td>Enable (returns QR+recovery codes) or disable MFA</td></tr>
+    <tr><td><span class="endpoint-method method-get">GET</span></td><td><code>/api/auth/sessions</code></td><td>Yes</td><td>List all active sessions for current user</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/auth/sessions/revoke</code></td><td>Yes</td><td>Remotely revoke any session by token</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/auth/switch-tenant</code></td><td>Yes</td><td>Switch active tenant context</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/auth/register</code></td><td>Admin+</td><td>Create new user account</td></tr>
+  </tbody>
+</table>
+
+<h3>Business Module Endpoints</h3>
+<table>
+  <thead><tr><th>Method</th><th>Path</th><th>Min Role</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td colspan="4" style="background:#f8fafc;font-weight:700;color:#334155;padding:8px 12px;">👥 HR Module</td></tr>
+    <tr><td><span class="endpoint-method method-get">GET</span></td><td><code>/api/hr/employees</code></td><td>Any</td><td>List employees</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/hr/employees</code></td><td>Manager</td><td>Add employee</td></tr>
+    <tr><td><span class="endpoint-method method-get">GET</span></td><td><code>/api/hr/attendance</code></td><td>Any</td><td>List attendance records</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/hr/attendance</code></td><td>Any</td><td>Check in / Check out (auto-detects Late if after 09:15)</td></tr>
+    <tr><td><span class="endpoint-method method-get">GET</span></td><td><code>/api/hr/leaves</code></td><td>Any</td><td>List leave requests</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/hr/leaves</code></td><td>Any</td><td>Submit leave application</td></tr>
+    <tr><td><span class="endpoint-method method-put">PUT</span></td><td><code>/api/hr/leaves/:id</code></td><td>Manager</td><td>Approve or reject leave</td></tr>
+    <tr><td colspan="4" style="background:#f8fafc;font-weight:700;color:#334155;padding:8px 12px;">📦 Inventory</td></tr>
+    <tr><td><span class="endpoint-method method-get">GET</span></td><td><code>/api/inventory</code></td><td>Any</td><td>List inventory items</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/inventory</code></td><td>Manager</td><td>Add SKU (validates vendor FK, auto-creates stock_movement)</td></tr>
+    <tr><td><span class="endpoint-method method-put">PUT</span></td><td><code>/api/inventory/:id</code></td><td>Manager</td><td>Update item (quantity change auto-logs IN/OUT movement)</td></tr>
+    <tr><td><span class="endpoint-method method-delete">DELETE</span></td><td><code>/api/inventory/:id</code></td><td>Admin</td><td>Delete item</td></tr>
+    <tr><td colspan="4" style="background:#f8fafc;font-weight:700;color:#334155;padding:8px 12px;">💰 Finance</td></tr>
+    <tr><td><span class="endpoint-method method-get">GET</span></td><td><code>/api/finance/ledger</code></td><td>Any</td><td>View general ledger</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/finance/ledger</code></td><td>Manager</td><td>Add manual ledger entry</td></tr>
+    <tr><td><span class="endpoint-method method-get">GET</span></td><td><code>/api/finance/invoices</code></td><td>Any</td><td>List invoices</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/finance/invoices</code></td><td>Any</td><td>Create invoice (validates customer, auto-posts AR debit to ledger)</td></tr>
+    <tr><td colspan="4" style="background:#f8fafc;font-weight:700;color:#334155;padding:8px 12px;">🔐 Audit & Admin</td></tr>
+    <tr><td><span class="endpoint-method method-get">GET</span></td><td><code>/api/audit</code></td><td>Any</td><td>Query audit logs (filters: userId, action, date range; export=csv)</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/audit/verify</code></td><td>Admin</td><td>Verify hash chain integrity</td></tr>
+    <tr><td><span class="endpoint-method method-get">GET</span></td><td><code>/api/audit/summary</code></td><td>Admin</td><td>Security incident summary + chain status</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/audit/backup</code></td><td>Admin</td><td>Hot backup all 14 collections with SHA256 checksums</td></tr>
+    <tr><td><span class="endpoint-method method-post">POST</span></td><td><code>/api/audit/restore</code></td><td>Super-Admin</td><td>Restore from backup (checksums validated first)</td></tr>
+  </tbody>
+</table>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 6: BUSINESS LOGIC
+═══════════════════════════════════════════════ -->
+<div class="page page-break">
+
+<div class="section-header">
+  <div class="section-num">6</div>
+  <h2>Business Logic — The Formulas & Algorithms</h2>
+</div>
+
+<h3>6.1 — Payroll Calculator (hr.js)</h3>
+<p>When you click "Generate Payslip" for an employee, the frontend calculates:</p>
+<table>
+  <thead><tr><th>Component</th><th>Formula</th><th>Example (₹6,00,000 annual)</th></tr></thead>
+  <tbody>
+    <tr><td>Basic Monthly Salary</td><td>Annual / 12</td><td>₹50,000</td></tr>
+    <tr><td>Standard Allowance</td><td>Basic × 12%</td><td>₹6,000</td></tr>
+    <tr><td><strong>Gross Salary</strong></td><td>Basic + Allowance</td><td><strong>₹56,000</strong></td></tr>
+    <tr><td>Federal Tax</td><td>Gross × 15%</td><td>₹8,400</td></tr>
+    <tr><td>Health Premium</td><td>Gross × 5%</td><td>₹2,800</td></tr>
+    <tr><td><strong>Net Salary</strong></td><td>Gross − Tax − Health</td><td><strong>₹44,800</strong></td></tr>
+  </tbody>
+</table>
+
+<h3>6.2 — Asset Depreciation (Straight-Line Method)</h3>
+<pre><span class="cmt"># Example: Laptop costing ₹1,00,000, salvage ₹10,000, life 5 years</span>
+Depreciable Cost  = Cost − Salvage = 1,00,000 − 10,000 = <span class="num">90,000</span>
+Annual Depreciation = Depreciable Cost / Life = 90,000 / 5 = <span class="num">18,000/year</span>
+
+Year 1: Book Value = 1,00,000 − 18,000 = 82,000
+Year 2: Book Value = 82,000 − 18,000  = 64,000
+...
+Year 5: Book Value = 10,000 (= Salvage Value)</pre>
+
+<h3>6.3 — Attendance Geofence Clock</h3>
+<p>When an employee checks in, the server:</p>
+<ol>
+  <li>Records the current time as <code>checkIn</code></li>
+  <li>Checks if hour &gt; 9 OR (hour == 9 AND minute &gt; 15)</li>
+  <li>If late: sets <code>status = "Late"</code>, otherwise <code>status = "Present"</code></li>
+  <li>Logs the device's IP address as <code>checkInIp</code> (geofence tracking)</li>
+  <li>Prevents double check-in (409 Conflict if already checked in today)</li>
+</ol>
+
+<h3>6.4 — Double-Entry Ledger Automation</h3>
+<p>When you create an invoice (e.g., ₹10,000 + ₹1,800 tax = ₹11,800 total), the system automatically creates a ledger entry:</p>
+<table>
+  <thead><tr><th>Account</th><th>Debit</th><th>Credit</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>Accounts Receivable</td><td>₹11,800</td><td>—</td><td>Invoice INV-20261001-1 issued to Customer Name</td></tr>
+  </tbody>
+</table>
+<p>This ensures every invoice is immediately reflected in the books without manual ledger entry.</p>
+
+<h3>6.5 — Backup & Disaster Recovery</h3>
+<p><strong>Hot Backup process:</strong></p>
+<ol>
+  <li>Read all 14 collections from the active repository</li>
+  <li>Save each as a JSON file in <code>database/backups/&lt;backup_name&gt;/</code></li>
+  <li>Compute SHA256 checksum of each file</li>
+  <li>Save <code>checksums.json</code> manifest</li>
+</ol>
+<p><strong>Restore process (with integrity validation):</strong></p>
+<ol>
+  <li>Load <code>checksums.json</code></li>
+  <li>For each collection file, recompute SHA256 and compare against manifest</li>
+  <li><strong>Block restore if any checksum fails</strong> (returns 400 — corruption detected)</li>
+  <li>Restore in dependency order: tenants → users → employees → ... → audit_logs</li>
+</ol>
+
+<h3>6.6 — Offline Synchronization (IndexedDB)</h3>
+<p>When the frontend detects the server is unreachable (network drop), it:</p>
+<ul>
+  <li>Intercepts any mutational API call (POST/PUT/DELETE)</li>
+  <li>Assigns a transaction ID and queues it in browser <strong>IndexedDB</strong></li>
+  <li>Shows a "Sync Pending" banner to the user</li>
+  <li>On reconnect: replays queued requests in order</li>
+  <li>Detects conflicts (server was modified by another user while offline)</li>
+  <li>Launches a <strong>conflict resolution drawer</strong>: "Accept Server Version" vs "Overwrite with My Changes"</li>
+</ul>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 7: FRONTEND
+═══════════════════════════════════════════════ -->
+<div class="page page-break">
+
+<div class="section-header">
+  <div class="section-num">7</div>
+  <h2>Frontend — SPA Architecture & Design System</h2>
+</div>
+
+<h3>7.1 — How the SPA Works</h3>
+<p>The entire frontend is served as a single HTML file (<code>index.html</code>). There is no server-side rendering and no page reloads. Here's the flow:</p>
+
+<div class="flow">
+  <div class="flow-step">index.html loads</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">app.js initializes</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Auth check (/api/auth/session)</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">dynamic import() of module</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Module renders content</div>
+</div>
+
+<p><code>app.js</code> is the SPA coordinator. It manages:</p>
+<ul>
+  <li>Authentication state (token, role, username, tenantId) — stored in memory</li>
+  <li>Client-side routing (sidebar clicks → module loads)</li>
+  <li>Global API client (<code>apiFetch</code>) — attaches Bearer token, handles 401, queues if offline</li>
+  <li>Toast notification system</li>
+  <li>IndexedDB offline queue and conflict resolution</li>
+  <li>Connection status badge (online/offline indicator in topbar)</li>
+</ul>
+
+<h3>7.2 — The 9 Frontend Modules</h3>
+<table>
+  <thead><tr><th>Module</th><th>Size</th><th>Key Features</th></tr></thead>
+  <tbody>
+    <tr><td><strong>dashboard.js</strong></td><td>26 KB</td><td>KPI cards (employees, revenue, inventory), activity feed, charts</td></tr>
+    <tr><td><strong>hr.js</strong></td><td>50 KB</td><td>Employee table, attendance tracker, leave management, payroll payslip, attendance logs drawer (click to see date/IP history)</td></tr>
+    <tr><td><strong>inventory.js</strong></td><td>30 KB</td><td>Warehouse stock table, low-stock alerts, add/edit SKUs, stock movement history log</td></tr>
+    <tr><td><strong>finance.js</strong></td><td>58 KB</td><td>Invoice creation (with line items), general ledger view, P&amp;L summary</td></tr>
+    <tr><td><strong>crm.js</strong></td><td>39 KB</td><td>Customer CRUD, quick search, contact info management</td></tr>
+    <tr><td><strong>assets.js</strong></td><td>41 KB</td><td>Asset register, depreciation schedule table, lifecycle status</td></tr>
+    <tr><td><strong>audit.js</strong></td><td>22 KB</td><td>Security audit log viewer, filters (by user/action/date), hash chain verification button, CSV export</td></tr>
+    <tr><td><strong>vendors.js</strong></td><td>30 KB</td><td>Supply chain vendor portal, vendor status tracking</td></tr>
+    <tr><td><strong>settings.js</strong></td><td>31 KB</td><td>Tenant config (tax rate, approval thresholds), MFA toggle with QR code display, active session manager, password change, user management</td></tr>
+  </tbody>
+</table>
+
+<h3>7.3 — Design System (design-system.css — 1,751 lines)</h3>
+<p>Custom CSS design system with a dark theme ("Deep Slate Navy"). Key features:</p>
+
+<div class="grid-2">
+  <div class="mini-card">
+    <h4>🎨 Design Tokens</h4>
+    <p>100+ CSS custom properties for colors, spacing (4px grid), typography, shadows, transitions, border radius, layout dimensions</p>
+  </div>
+  <div class="mini-card">
+    <h4>📐 Layout Shell</h4>
+    <p>Collapsible sidebar (256px ↔ 64px), glassmorphic topbar, scrollable content viewport, CSS spring transitions</p>
+  </div>
+  <div class="mini-card">
+    <h4>🃏 Card Variants</h4>
+    <p>6 card types: base, KPI-primary, KPI-secondary, flush (table wrapper), status (ok/warn/critical), interactive</p>
+  </div>
+  <div class="mini-card">
+    <h4>⚡ Density Mode</h4>
+    <p><code>[data-density="compact"]</code> attribute reduces padding/font-size across the entire app for high-density workflows</p>
+  </div>
+</div>
+
+<p><strong>Color palette (HSL-based):</strong></p>
+<ul>
+  <li>Background: <code>hsl(220, 30%, 7%)</code> — Deep navy</li>
+  <li>Surface (cards): <code>hsl(222, 28%, 11%)</code></li>
+  <li>Primary: <code>hsl(215, 85%, 55%)</code> — Vibrant blue</li>
+  <li>Success: <code>hsl(152, 60%, 42%)</code> — Emerald green</li>
+  <li>Warning: <code>hsl(38, 88%, 48%)</code> — Amber</li>
+  <li>Danger: <code>hsl(350, 80%, 52%)</code> — Coral red</li>
+</ul>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 8: TESTING
+═══════════════════════════════════════════════ -->
+<div class="page page-break">
+
+<div class="section-header">
+  <div class="section-num">8</div>
+  <h2>Testing Strategy — 22 Automated Tests</h2>
+</div>
+
+<p>The test suite (<code>test.ps1</code>, 998 lines) is a complete automation harness that:</p>
+<ul>
+  <li>Dot-sources <code>server.ps1</code> to load all functions without starting the HTTP server</li>
+  <li>Spins up a <strong>live server</strong> subprocess on a dynamic OS-assigned port (avoids TIME_WAIT conflicts)</li>
+  <li>Runs 22 tests across 4 stages</li>
+  <li>Cleans up all test data and kills the server process in the <code>finally</code> block</li>
+</ul>
+
+<h3>Stage 1 — Unit Tests (6 tests)</h3>
+<table>
+  <thead><tr><th>Test</th><th>What It Verifies</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1.1</strong> Cryptographic Hashing</td><td>Same password+salt → same hash. Wrong password → different hash.</td></tr>
+    <tr><td><strong>1.2</strong> Ledger Balance</td><td>Sum of debits == sum of credits in a double-entry ledger.</td></tr>
+    <tr><td><strong>1.3</strong> Depreciation Formula</td><td>(10,000 − 2,000) / 5 = exactly 1,600/year.</td></tr>
+    <tr><td><strong>1.4</strong> PBKDF2 Hashing</td><td>Output is 64 hex chars and deterministic for same password+salt.</td></tr>
+    <tr><td><strong>1.5</strong> Constant-Time Compare</td><td>Match → true. Single char diff → false. Length diff → false. No early exit.</td></tr>
+    <tr><td><strong>1.6</strong> RFC 6238 TOTP</td><td>Generate secret → generate code → verify code → all pass.</td></tr>
+  </tbody>
+</table>
+
+<h3>Stage 2 — Integration Tests (3 tests)</h3>
+<table>
+  <thead><tr><th>Test</th><th>What It Verifies</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2.1</strong> Atomic File Write</td><td>Write via JsonRepository → read back → data matches exactly. Temp-file swap works.</td></tr>
+    <tr><td><strong>2.2</strong> Session Persistence</td><td>Create → Get → ListForUser → Revoke → Get again (must return null).</td></tr>
+    <tr><td><strong>2.3</strong> Lockout Math</td><td>5 fails → 15 min. 6 fails → 30 min. Formula verified.</td></tr>
+  </tbody>
+</table>
+
+<h3>Stage 2B — PostgreSQL Tests (4 tests, skipped if PG offline)</h3>
+<table>
+  <thead><tr><th>Test</th><th>What It Verifies</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2B.1</strong> Schema Bootstrap</td><td>PostgreSqlRepository initializes and creates all tables.</td></tr>
+    <tr><td><strong>2B.2</strong> PostgreSQL CRUD</td><td>Save record → reload → data matches.</td></tr>
+    <tr><td><strong>2B.3</strong> Transaction Rollback</td><td>Throw exception inside ExecuteTransaction → record NOT committed.</td></tr>
+    <tr><td><strong>2B.4</strong> JSON→PG Migration</td><td>Write to JSON → trigger migration → PostgreSQL has same count.</td></tr>
+  </tbody>
+</table>
+
+<h3>Stage 3 — REST API System Tests (8 live tests against real server)</h3>
+<table>
+  <thead><tr><th>Test</th><th>What It Verifies</th></tr></thead>
+  <tbody>
+    <tr><td><strong>3.1</strong> Admin Login</td><td>POST /api/auth/login → gets token, role = Super-Admin</td></tr>
+    <tr><td><strong>3.2</strong> Session Verification</td><td>GET /api/auth/session with Bearer token → correct username + role</td></tr>
+    <tr><td><strong>3.3</strong> Tenant Isolation</td><td>POST inventory → tenantId in response matches session tenantId</td></tr>
+    <tr><td><strong>3.4</strong> CRM CRUD</td><td>Create vendor + customer → IDs returned, data saved</td></tr>
+    <tr><td><strong>3.5</strong> Referential Integrity</td><td>Bad vendor_id → 400. Bad customer name → 400. Valid refs → 201.</td></tr>
+    <tr><td><strong>3.6</strong> MFA Flow</td><td>Enable MFA → login returns 202 → verify code → get token → disable MFA</td></tr>
+    <tr><td><strong>3.7</strong> Session Revocation</td><td>Login twice → list sessions (≥2) → revoke second → second gets 401</td></tr>
+    <tr><td><strong>3.8</strong> Rate Limiter</td><td>Send 120 rapid requests → 429 triggers</td></tr>
+  </tbody>
+</table>
+
+<h3>Stage 3B — Security Compliance Tests (5 tests)</h3>
+<table>
+  <thead><tr><th>Test</th><th>What It Verifies</th></tr></thead>
+  <tbody>
+    <tr><td><strong>3.9</strong> Hash Chain Integrity</td><td>POST /api/audit/verify → verified=true, tamperedCount=0</td></tr>
+    <tr><td><strong>3.10</strong> Append-Only Audit Logs</td><td>Try to truncate logs → blocked. Try to mutate an action field → blocked.</td></tr>
+    <tr><td><strong>3.11</strong> Sensitive Data Masking</td><td>Log with "password=Secret" → API returns "password=[REDACTED]". CSV export also masked.</td></tr>
+    <tr><td><strong>3.12</strong> Security Summary</td><td>GET /api/audit/summary → returns incidents, admin actions, chain status</td></tr>
+    <tr><td><strong>3.13</strong> Backup + Corruption + Restore</td><td>Create backup → corrupt a file → restore blocked (400) → fix file → restore succeeds</td></tr>
+  </tbody>
+</table>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 9: DEPLOYMENT
+═══════════════════════════════════════════════ -->
+<div class="page page-break">
+
+<div class="section-header">
+  <div class="section-num">9</div>
+  <h2>Deployment — Docker, Nginx & Production Stack</h2>
+</div>
+
+<h3>9.1 — Three-Service docker-compose Stack</h3>
+<table>
+  <thead><tr><th>Service</th><th>Container</th><th>Image</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td><code>aegis_erp</code></td><td>aegis_erp_app</td><td>Built from Dockerfile</td><td>PowerShell app server on port 8080</td></tr>
+    <tr><td><code>aegis_db</code></td><td>aegis_erp_db</td><td>postgres:15-alpine</td><td>PostgreSQL 15 database on port 5432</td></tr>
+    <tr><td><code>nginx</code></td><td>aegis_nginx_proxy</td><td>nginx:alpine</td><td>Reverse proxy on ports 80 + 443</td></tr>
+  </tbody>
+</table>
+
+<h3>9.2 — Dockerfile Highlights</h3>
+<pre><span class="kw">FROM</span> <span class="str">mcr.microsoft.com/powershell:latest</span>
+
+<span class="cmt"># Non-root sandbox user for security</span>
+<span class="kw">RUN</span> groupadd -g 10001 aegisgroup &amp;&amp; \
+    useradd -u 10001 -g aegisgroup -m aegisuser
+
+<span class="kw">COPY</span> --chown=aegisuser:aegisgroup server.ps1 /app/
+<span class="kw">USER</span> aegisuser
+<span class="kw">ENV</span> AEGIS_PORT=8080  AEGIS_BIND_HOST=+
+<span class="kw">EXPOSE</span> 8080
+<span class="kw">ENTRYPOINT</span> ["pwsh", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "./server.ps1"]</pre>
+
+<h3>9.3 — Nginx Configuration Highlights</h3>
+<table>
+  <thead><tr><th>Feature</th><th>Configuration</th></tr></thead>
+  <tbody>
+    <tr><td>TLS Protocol</td><td>TLS 1.3 ONLY (<code>ssl_protocols TLSv1.3</code>)</td></tr>
+    <tr><td>HTTP/2</td><td>Enabled (<code>listen 443 ssl http2</code>)</td></tr>
+    <tr><td>HTTP→HTTPS</td><td>Port 80 → 301 redirect to HTTPS</td></tr>
+    <tr><td>HSTS</td><td><code>max-age=31536000; includeSubDomains; preload</code></td></tr>
+    <tr><td>Rate Limiting</td><td>10 req/sec per IP, burst 20 (<code>limit_req_zone</code>)</td></tr>
+    <tr><td>Gzip</td><td>Level 6 compression for JS/CSS/JSON/HTML</td></tr>
+    <tr><td>DoS Protection</td><td>client_max_body_size 10m, header buffer limits</td></tr>
+    <tr><td>Server Tokens</td><td>Off (hides Nginx version from attackers)</td></tr>
+  </tbody>
+</table>
+
+<h3>9.4 — Environment Variables</h3>
+<table>
+  <thead><tr><th>Variable</th><th>Default</th><th>What It Does</th></tr></thead>
+  <tbody>
+    <tr><td><code>AEGIS_PORT</code></td><td>8080</td><td>HTTP listener port</td></tr>
+    <tr><td><code>AEGIS_BIND_HOST</code></td><td>localhost</td><td>Use <code>+</code> to bind all interfaces</td></tr>
+    <tr><td><code>AEGIS_STORAGE_ENGINE</code></td><td>json</td><td>Set to <code>postgres</code> to use PostgreSQL</td></tr>
+    <tr><td><code>AEGIS_PG_HOST</code></td><td>localhost</td><td>PostgreSQL host</td></tr>
+    <tr><td><code>AEGIS_PG_DATABASE</code></td><td>aegis_erp</td><td>Database name</td></tr>
+    <tr><td><code>AEGIS_TEST_CONTEXT</code></td><td>—</td><td>Set "true" to suppress server startup (used by tests)</td></tr>
+  </tbody>
+</table>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 10: INTERVIEW Q&A
+═══════════════════════════════════════════════ -->
+<div class="page page-break">
+
+<div class="section-header">
+  <div class="section-num">10</div>
+  <h2>Interview Q&amp;A — Questions You Will Be Asked</h2>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q"><div class="qa-q-num">Q</div>Tell me about AegisERP in your own words.</div>
+  <div class="qa-a">AegisERP is a full-stack enterprise ERP system I built completely from scratch — no frameworks, no ORMs, no external web server libraries. The backend is 3,933 lines of PowerShell using .NET's HttpListener as the HTTP engine. The frontend is pure Vanilla JavaScript with ES6 dynamic imports for a proper SPA. I implemented everything myself: the routing, cryptography, session management, TOTP MFA, and a blockchain-style audit trail. The goal was to deeply understand enterprise system design by building it myself.</div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q"><div class="qa-q-num">Q</div>Why PowerShell for the backend?</div>
+  <div class="qa-a">PowerShell has full access to the .NET runtime — I can use <code>System.Net.HttpListener</code>, <code>System.Security.Cryptography</code>, <code>System.Threading.Monitor</code>, and Npgsql ADO.NET — all without any external dependencies. It runs natively on Windows (and with PowerShell Core on Linux/Mac), and it gave me complete control over every layer. It was also a challenge — most people wouldn't build a REST API in PowerShell, which pushed me to solve interesting problems.</div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q"><div class="qa-q-num">Q</div>How does your authentication work?</div>
+  <div class="qa-a">Three layers: First, password verification using PBKDF2-HMAC-SHA256 with 600,000 iterations and constant-time comparison to prevent timing attacks. Second, if MFA is enabled, the login returns a 202 status with a temporary challenge token — the user must submit their 6-digit TOTP code within 5 minutes. Third, on success, a GUID session token is issued and stored server-side. Every authenticated request must send this token as a Bearer header or HttpOnly cookie. Sessions expire after 1 hour of inactivity but use a sliding window — each API call resets the timer.</div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q"><div class="qa-q-num">Q</div>Explain the cryptographic audit trail.</div>
+  <div class="qa-a">Every action (login, data change, failure) generates an audit log entry. The hash of each entry includes the hash of the previous entry as an input — exactly like blockchain. So the hash chain is: <code>hash_N = SHA256(fields_N + hash_{N-1})</code>. If someone edits a past record, its hash changes. If they try to fix that by recomputing, the next entry's "previousHash" won't match the edited hash. The <code>/api/audit/verify</code> endpoint re-derives every hash in the chain and reports any tampering. Additionally, the repository layer enforces append-only at the code level — any attempt to delete or mutate existing audit entries throws an exception.</div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q"><div class="qa-q-num">Q</div>What is the Repository Pattern and why did you use it?</div>
+  <div class="qa-a">The Repository Pattern separates the business logic from the data access layer. I defined a base Repository class with three methods: GetCollection, SaveCollection, and ExecuteTransaction. Then I created two concrete implementations: JsonRepository (which reads/writes JSON files) and PostgreSqlRepository (which uses Npgsql SQL). The application controllers only call the base interface — they don't know or care which backend is active. This means I can switch from JSON to PostgreSQL using a single environment variable change without touching application code. It's the Open/Closed Principle from SOLID.</div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q"><div class="qa-q-num">Q</div>How do you handle concurrent writes to JSON files?</div>
+  <div class="qa-a">Two mechanisms: First, each collection has a dedicated <code>System.Threading.Monitor</code> mutex lock — no two threads can write to the same file simultaneously. Second, writes use an atomic temp-file swap: serialize to JSON → write to <code>collection.tmp</code> → validate the temp file by parsing it → call <code>File.Replace(tmp, target, backup.bak)</code>. The Replace call is a single OS atomic operation. If the server crashes mid-write, the original file is untouched. The .bak file gives an immediate one-step rollback.</div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q"><div class="qa-q-num">Q</div>What is multi-tenancy and how did you implement it?</div>
+  <div class="qa-a">Multi-tenancy means multiple organizations (tenants) share the same application and database, but their data is completely isolated. I implemented logical multi-tenancy: every record has a <code>tenantId</code> field. Every API controller automatically injects <code>$session.TenantId</code> into all database reads and writes. A user from Tenant A literally cannot read or write Tenant B's data — enforced at the code level. Referential integrity is also tenant-scoped: a vendor_id in an inventory item must belong to the same tenant, not just exist somewhere in the system.</div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q"><div class="qa-q-num">Q</div>What testing have you done on this project?</div>
+  <div class="qa-a">I built a full automated test suite with 22 tests across 4 stages: Unit tests (cryptography, formulas, constant-time comparison, TOTP); Integration tests (atomic file writes, session persistence, lockout math); PostgreSQL tests (CRUD, transaction rollback, data migration); and REST API system tests that spin up a real live server on a dynamic port and test every security feature — rate limiting triggering a 429, referential integrity blocking bad FK references, MFA challenge flow, session revocation, hash chain verification, append-only audit log enforcement, backup corruption detection, and disaster recovery.</div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q"><div class="qa-q-num">Q</div>What is TOTP and how did you implement it?</div>
+  <div class="qa-a">TOTP (Time-based One-Time Password, RFC 6238) generates a 6-digit code that changes every 30 seconds. The algorithm: compute counter = floor(Unix_timestamp / 30), convert to 8-byte big-endian, compute HMAC-SHA1 of that using the shared secret, extract a 4-byte dynamic offset from the last nibble of the hash, compute code = extracted_bytes % 1,000,000. I implemented this entirely in PowerShell — Base32 decoding, HMAC-SHA1 computation, dynamic truncation, everything. I validate with ±30 second window tolerance to handle clock drift between client and server.</div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q"><div class="qa-q-num">Q</div>What challenges did you face and how did you solve them?</div>
+  <div class="qa-a">Several notable ones: (1) <strong>Timing attacks</strong> — implemented constant-time comparison and dummy PBKDF2 computations for non-existent users. (2) <strong>Thread-safety in JSON mode</strong> — per-collection Monitor locks + atomic file replacement. (3) <strong>Audit log immutability</strong> — dual-layer protection: repository-level validation AND PostgreSQL-level enforcement. (4) <strong>Cross-tenant referential bypass</strong> — scoped all FK checks to the active tenant. (5) <strong>Test port conflicts</strong> — dynamic port selection using TcpListener on port 0. (6) <strong>TOTP MFA from scratch</strong> — implemented full RFC 6238 HMAC-SHA1 TOTP without any libraries.</div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q"><div class="qa-q-num">Q</div>How does the offline sync feature work?</div>
+  <div class="qa-a">When the app detects the server is unreachable, the API client intercepts any mutational request (POST/PUT/DELETE) instead of failing. It assigns a transaction ID and queues the operation in the browser's IndexedDB — a persistent local database that survives page refreshes. A "Sync Pending" banner shows in the UI. When the server comes back online, the app replays all queued operations in order. If a conflict is detected (another user modified the same data while this user was offline), a side-by-side conflict resolution drawer launches — the user chooses "Accept Server" or "Overwrite with My Changes".</div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q"><div class="qa-q-num">Q</div>How would you scale this to production?</div>
+  <div class="qa-a">Three phases: First, switch AEGIS_STORAGE_ENGINE=postgres — the app immediately uses PostgreSQL with full ACID, FK constraints, connection pooling. Second, run with Docker + Nginx — TLS 1.3, HTTP/2, rate limiting at the proxy level, gzip compression, persistent volumes. Third (longer term), migrate the PowerShell logic to ASP.NET Core 8 with Entity Framework, and deploy on Kubernetes with Horizontal Pod Autoscalers. The architecture was designed for this — the Repository Pattern means zero application code changes when switching storage backends.</div>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 11: QUICK REFERENCE CHEAT SHEET
+═══════════════════════════════════════════════ -->
+<div class="page page-break">
+
+<div class="section-header">
+  <div class="section-num">11</div>
+  <h2>Quick Reference — Numbers &amp; Facts to Memorize</h2>
+</div>
+
+<div class="callout red">
+  <div class="callout-title">🎯 Memorize These Numbers</div>
+  <p>Interviewers love specific numbers. If you can quote these precisely, you sound like you really built it.</p>
+</div>
+
+<div class="grid-2">
+  <div class="mini-card">
+    <h4>📁 Codebase Size</h4>
+    <p>server.ps1: <strong>3,933 lines / 164 KB</strong><br>
+    test.ps1: <strong>998 lines / 43 KB</strong><br>
+    design-system.css: <strong>1,751 lines / 46 KB</strong><br>
+    finance.js: <strong>58 KB</strong> (largest module)</p>
+  </div>
+  <div class="mini-card">
+    <h4>🗄️ Database</h4>
+    <p><strong>15</strong> collections/tables<br>
+    <strong>14</strong> app collections (all in app_data/)<br>
+    <strong>12</strong> PostgreSQL performance indexes<br>
+    PBKDF2: <strong>600,000</strong> iterations</p>
+  </div>
+  <div class="mini-card">
+    <h4>🔒 Security</h4>
+    <p>Lockout triggers at <strong>5</strong> failed attempts<br>
+    First lockout: <strong>15 minutes</strong><br>
+    Max lockout: <strong>120 minutes</strong><br>
+    MFA challenge expires in <strong>5 minutes</strong><br>
+    TOTP window: <strong>±30 seconds</strong></p>
+  </div>
+  <div class="mini-card">
+    <h4>🌐 API</h4>
+    <p><strong>27</strong> REST API endpoints<br>
+    Rate limit: <strong>100 req/60 sec</strong> (app)<br>
+    Rate limit: <strong>10 req/sec</strong> (Nginx)<br>
+    Session timeout: <strong>1 hour</strong> (sliding)</p>
+  </div>
+  <div class="mini-card">
+    <h4>🧪 Tests</h4>
+    <p><strong>22</strong> automated test cases<br>
+    <strong>6</strong> unit tests<br>
+    <strong>3</strong> integration tests<br>
+    <strong>4</strong> PostgreSQL tests<br>
+    <strong>9</strong> REST API + security tests</p>
+  </div>
+  <div class="mini-card">
+    <h4>🖥️ Frontend</h4>
+    <p><strong>9</strong> ES6 module files<br>
+    <strong>1</strong> HTML file (index.html, 21 KB)<br>
+    <strong>100+</strong> CSS custom properties<br>
+    Sidebar: <strong>256px</strong> / <strong>64px</strong> collapsed</p>
+  </div>
+</div>
+
+<h3>Key Design Patterns Used</h3>
+<table>
+  <thead><tr><th>Pattern</th><th>Where Used</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Repository Pattern</strong></td><td>Data access layer — JsonRepository and PostgreSqlRepository both implement same interface</td></tr>
+    <tr><td><strong>Strategy Pattern</strong></td><td>Storage engine selection via environment variable at startup</td></tr>
+    <tr><td><strong>Factory Method</strong></td><td>Repository and SessionRepository instantiation based on engine type</td></tr>
+    <tr><td><strong>Observer / Event</strong></td><td>Audit logging triggered on every significant action</td></tr>
+    <tr><td><strong>Singleton</strong></td><td>Global repository and session repo instances ($global:Repo, $global:SessionRepo)</td></tr>
+    <tr><td><strong>Mutex/Lock</strong></td><td>Per-collection System.Threading.Monitor for thread-safe JSON writes</td></tr>
+  </tbody>
+</table>
+
+<h3>Tech Concepts to Be Ready to Explain</h3>
+<ul>
+  <li><strong>PBKDF2</strong> — Password-Based Key Derivation Function 2. Applies a PRF (HMAC-SHA256) iteratively to slow down brute force</li>
+  <li><strong>TOTP (RFC 6238)</strong> — Time-based One-Time Password. HMAC-SHA1 over a 30-second time counter</li>
+  <li><strong>Constant-time comparison</strong> — Bitwise XOR all chars, OR results together, check if final result is 0</li>
+  <li><strong>Hash chain</strong> — Each entry's hash includes the previous entry's hash as input, like blockchain</li>
+  <li><strong>Atomic write</strong> — Write to temp → validate → OS atomic Replace() — cannot produce partial writes</li>
+  <li><strong>Repository Pattern</strong> — Abstraction layer between business logic and database, enables engine swapping</li>
+  <li><strong>Multi-tenancy</strong> — Logical data isolation via tenantId scoping in every query</li>
+  <li><strong>SPA routing</strong> — Client-side navigation via ES6 dynamic import(), no page reloads</li>
+  <li><strong>IndexedDB</strong> — Browser-native persistent key-value store, survives page refreshes, used for offline queue</li>
+  <li><strong>UPSERT</strong> — INSERT … ON CONFLICT DO UPDATE — insert or update atomically in PostgreSQL</li>
+</ul>
+
+<h3>The Default Bootstrap Credentials (Clean State)</h3>
+<table>
+  <thead><tr><th>Field</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Username</td><td><code>admin</code></td></tr>
+    <tr><td>Password</td><td><code>Admin@123</code></td></tr>
+    <tr><td>Role</td><td>Super-Admin</td></tr>
+    <tr><td>Default Tenant</td><td>Aegis Prime Corporation (tenant-default)</td></tr>
+    <tr><td>Default Port</td><td>8080</td></tr>
+    <tr><td>Launch Command</td><td><code>powershell -ExecutionPolicy Bypass -File server.ps1</code></td></tr>
+  </tbody>
+</table>
+
+<div class="callout green">
+  <div class="callout-title">✅ Final Interview Tip</div>
+  <p>When asked about any feature, structure your answer as: <strong>What</strong> (what it is), <strong>Why</strong> (why it matters / what problem it solves), <strong>How</strong> (the technical implementation). This shows depth of understanding, not just memorization. You built every line of this — own it confidently.</p>
+</div>
+
+<div style="margin-top: 60px; text-align: center; color: #94a3b8; font-size: 9pt; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+  AegisERP Interview Preparation Guide &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; October 2026
+</div>
+
+</div>
+</body>
+</html>
