@@ -1,0 +1,9 @@
+﻿[
+    {
+        "id":  "tenant-default",
+        "name":  "Aegis Prime Corporation",
+        "status":  "Active",
+        "subscription_plan":  "Enterprise",
+        "created_at":  "2026-05-26T00:31:33Z"
+    }
+]

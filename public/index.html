@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AegisERP - Secure Enterprise Resource Planning Platform. Real-time operations, compliance-grade audit trail.">
+  <title>AegisERP | Enterprise Operations</title>
+  <link rel="stylesheet" href="/css/design-system.css">
+</head>
+<body>
+
+  <!-- ── SVG Icon Sprite (unique icon per module) ───────────── -->
+  <svg style="display:none;" aria-hidden="true">
+
+    <!-- Dashboard: layout grid -->
+    <symbol id="icon-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/>
+      <rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>
+    </symbol>
+
+    <!-- Inventory: package box -->
+    <symbol id="icon-inventory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+    </symbol>
+
+    <!-- CRM: group of people -->
+    <symbol id="icon-crm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+
+    <!-- Vendors: truck -->
+    <symbol id="icon-vendors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+      <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+    </symbol>
+
+    <!-- Finance: dollar sign -->
+    <symbol id="icon-finance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="1" x2="12" y2="23"/>
+      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+    </symbol>
+
+    <!-- HR: briefcase -->
+    <symbol id="icon-hr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+    </symbol>
+
+    <!-- Assets: CPU chip -->
+    <symbol id="icon-assets" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="4" width="16" height="16" rx="2"/>
+      <rect x="9" y="9" width="6" height="6"/>
+      <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
+      <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+      <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/>
+      <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
+    </symbol>
+
+    <!-- Audit: shield with check -->
+    <symbol id="icon-audit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <polyline points="9 12 11 14 15 10"/>
+    </symbol>
+
+    <!-- Settings: gear -->
+    <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </symbol>
+
+    <!-- Misc: bell notification -->
+    <symbol id="icon-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+      <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+    </symbol>
+
+    <!-- Misc: search -->
+    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </symbol>
+
+    <!-- Misc: log out -->
+    <symbol id="icon-log-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+      <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+    </symbol>
+
+    <!-- Misc: close / X -->
+    <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </symbol>
+
+    <!-- Misc: chevron -->
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"/>
+    </symbol>
+
+    <!-- Misc: density compact -->
+    <symbol id="icon-density" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+      <line x1="3" y1="14" x2="21" y2="14"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </symbol>
+
+  </svg>
+
+  <!-- ══════════════════════════════════════════════════════════
+       AUTHENTICATED APP SHELL
+       ══════════════════════════════════════════════════════════ -->
+  <div id="app-root" class="app-container" style="display:none;">
+
+    <!-- ── Sidebar ─────────────────────────────────────────── -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Application sidebar">
+      <div class="sidebar-inner">
+
+        <!-- Brand -->
+        <div class="brand-section">
+          <div class="brand-icon" aria-hidden="true">Æ</div>
+          <span class="brand-logo">AegisERP</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav role="navigation" aria-label="Main navigation">
+          <ul class="nav-menu" role="list">
+
+            <!-- OPERATIONS group -->
+            <li class="nav-section-label" aria-hidden="true">Operations</li>
+
+            <li class="nav-item active" data-view="dashboard">
+              <a href="#/dashboard" title="Dashboard" aria-current="page">
+                <svg aria-hidden="true"><use href="#icon-dashboard"></use></svg>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item" data-view="inventory">
+              <a href="#/inventory" title="Inventory">
+                <svg aria-hidden="true"><use href="#icon-inventory"></use></svg>
+                <span>Inventory</span>
+              </a>
+            </li>
+            <li class="nav-item" data-view="crm">
+              <a href="#/crm" title="CRM Customers">
+                <svg aria-hidden="true"><use href="#icon-crm"></use></svg>
+                <span>CRM Customers</span>
+              </a>
+            </li>
+            <li class="nav-item" data-view="vendors">
+              <a href="#/vendors" title="Supply Vendors">
+                <svg aria-hidden="true"><use href="#icon-vendors"></use></svg>
+                <span>Supply Vendors</span>
+              </a>
+            </li>
+
+            <!-- FINANCE group -->
+            <li class="nav-section-label" aria-hidden="true">Finance</li>
+
+            <li class="nav-item" data-view="finance">
+              <a href="#/finance" title="Finance & Billing">
+                <svg aria-hidden="true"><use href="#icon-finance"></use></svg>
+                <span>Finance &amp; Billing</span>
+              </a>
+            </li>
+            <li class="nav-item" data-view="assets">
+              <a href="#/assets" title="Asset Management">
+                <svg aria-hidden="true"><use href="#icon-assets"></use></svg>
+                <span>Asset Management</span>
+              </a>
+            </li>
+
+            <!-- WORKFORCE group -->
+            <li class="nav-section-label" aria-hidden="true">Workforce</li>
+
+            <li class="nav-item" data-view="hr">
+              <a href="#/hr" title="HR & Attendance">
+                <svg aria-hidden="true"><use href="#icon-hr"></use></svg>
+                <span>HR &amp; Attendance</span>
+              </a>
+            </li>
+
+            <!-- SYSTEM group -->
+            <li class="nav-section-label" aria-hidden="true">System</li>
+
+            <li class="nav-item" data-view="audit">
+              <a href="#/audit" title="Audit Logs">
+                <svg aria-hidden="true"><use href="#icon-audit"></use></svg>
+                <span>Audit Logs</span>
+              </a>
+            </li>
+            <li class="nav-item" data-view="settings">
+              <a href="#/settings" title="Settings">
+                <svg aria-hidden="true"><use href="#icon-settings"></use></svg>
+                <span>Settings</span>
+              </a>
+            </li>
+
+          </ul>
+        </nav>
+
+        <!-- Sidebar footer: tenant, user, logout -->
+        <div class="sidebar-footer">
+
+          <select id="tenant-selector" class="sidebar-tenant-select" aria-label="Switch tenant">
+            <!-- Populated dynamically -->
+          </select>
+
+          <div class="sidebar-user">
+            <div id="user-avatar-initial" class="user-avatar" aria-hidden="true">A</div>
+            <div class="sidebar-user-info">
+              <span id="user-display-name" class="name">Administrator</span>
+              <span id="user-display-role" class="role">Super-Admin</span>
+            </div>
+          </div>
+
+          <a id="btn-logout" class="sidebar-logout" role="button" tabindex="0"
+             aria-label="Log out">
+            <svg style="width:18px;height:18px;flex-shrink:0;" aria-hidden="true">
+              <use href="#icon-log-out"></use>
+            </svg>
+            <span>Log Out</span>
+          </a>
+
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Main content ────────────────────────────────────── -->
+    <main class="main-wrapper">
+
+      <!-- Topbar -->
+      <header class="topbar" role="banner">
+        <div class="header-search">
+          <svg style="width:15px;height:15px;" aria-hidden="true">
+            <use href="#icon-search"></use>
+          </svg>
+          <input type="search" id="global-search"
+                 placeholder="Search records, SKUs, employees..."
+                 aria-label="Global search" autocomplete="off" />
+        </div>
+
+        <div class="header-actions">
+          <div id="connection-status-badge" class="badge badge-success" role="status" aria-live="polite">Online</div>
+
+          <button class="topbar-icon-btn" aria-label="Notifications">
+            <svg style="width:18px;height:18px;" aria-hidden="true">
+              <use href="#icon-bell"></use>
+            </svg>
+            <span class="notification-badge" aria-hidden="true"></span>
+          </button>
+
+          <div class="user-profile-menu" role="button" tabindex="0" aria-label="User menu">
+            <div id="user-avatar-initial-topbar" class="user-avatar" aria-hidden="true">A</div>
+            <div class="user-details">
+              <span id="user-display-name-topbar" class="name">Administrator</span>
+              <span id="user-display-role-topbar" class="role">Super-Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Offline sync banner -->
+      <div id="offline-sync-banner" class="sync-banner" style="display:none;" role="alert">
+        <span>Offline — <strong><span id="offline-pending-count">0</span> changes</strong> pending sync</span>
+        <button id="btn-sync-now" class="btn btn-sm btn-outline"
+                style="border-color:hsl(var(--color-warning-500));color:hsl(var(--color-warning-500));">
+          Sync Now
+        </button>
+      </div>
+
+      <!-- Page content viewport -->
+      <div id="app-content" class="content-viewport fade-in" role="main">
+        <!-- Module views render here -->
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       AUTH SHELL
+       ══════════════════════════════════════════════════════════ -->
+  <div id="auth-root" class="auth-wrapper" role="main">
+    <div class="auth-card card fade-in">
+
+      <div class="auth-brand">
+        <div class="brand-icon" aria-hidden="true">Æ</div>
+        <h2>Welcome to AegisERP</h2>
+        <p>Secure enterprise identity access</p>
+      </div>
+
+      <div id="auth-error-alert" class="badge badge-danger"
+           style="display:none; width:100%; padding:10px 14px; margin-bottom:20px; border-radius:var(--radius-md);"
+           role="alert" aria-live="assertive">
+        Invalid credentials.
+      </div>
+
+      <form id="form-login" novalidate>
+        <div class="form-group">
+          <label for="login-username">Username or Email</label>
+          <input type="text" id="login-username" class="form-control"
+                 placeholder="Enter username" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-control"
+                 placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <button type="submit" id="btn-login" class="btn btn-primary btn-lg"
+                style="width:100%; margin-top:var(--space-3);">
+          Sign In
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       GLOBAL DRAWER (slide-in panel)
+       ══════════════════════════════════════════════════════════ -->
+  <div id="global-drawer" class="drawer-overlay" role="dialog"
+       aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <h3 id="drawer-title">Details</h3>
+        <button id="btn-close-drawer" class="topbar-icon-btn" aria-label="Close panel">
+          <svg style="width:18px;height:18px;" aria-hidden="true">
+            <use href="#icon-x"></use>
+          </svg>
+        </button>
+      </div>
+      <div id="drawer-body" class="drawer-body">
+        <!-- Dynamic form mounts here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SHORTCUT LEGEND MODAL
+       ══════════════════════════════════════════════════════════ -->
+  <div id="shortcut-legend-modal" class="drawer-overlay" role="dialog"
+       aria-modal="true" aria-labelledby="shortcut-title" style="z-index: 10000;">
+    <div class="drawer-content" style="max-width: 480px;">
+      <div class="drawer-header">
+        <h3 id="shortcut-title">System Keyboard Shortcuts</h3>
+        <button id="btn-close-shortcuts" class="topbar-icon-btn" aria-label="Close shortcuts">
+          <svg style="width:18px;height:18px;" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
+      </div>
+      <div class="drawer-body" style="padding: var(--space-4);">
+        <div style="display:flex; flex-direction:column; gap: var(--space-3);">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid hsl(var(--color-border-default)); padding-bottom:var(--space-2);">
+            <span style="font-size: var(--text-sm); font-weight:600; color:hsl(var(--text-primary));">Open Command Palette</span>
+            <kbd style="background: hsl(var(--color-bg-surface)); border:1px solid hsl(var(--color-border-default)); padding:2px 6px; border-radius:var(--radius-sm); font-size:11px; font-weight:bold; color:hsl(var(--color-primary-400));">Ctrl + K</kbd>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid hsl(var(--color-border-default)); padding-bottom:var(--space-2);">
+            <span style="font-size: var(--text-sm); font-weight:600; color:hsl(var(--text-primary));">Focus Search Box</span>
+            <kbd style="background: hsl(var(--color-bg-surface)); border:1px solid hsl(var(--color-border-default)); padding:2px 6px; border-radius:var(--radius-sm); font-size:11px; font-weight:bold; color:hsl(var(--color-primary-400));">/</kbd>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid hsl(var(--color-border-default)); padding-bottom:var(--space-2);">
+            <span style="font-size: var(--text-sm); font-weight:600; color:hsl(var(--text-primary));">Display Shortcut Legend</span>
+            <kbd style="background: hsl(var(--color-bg-surface)); border:1px solid hsl(var(--color-border-default)); padding:2px 6px; border-radius:var(--radius-sm); font-size:11px; font-weight:bold; color:hsl(var(--color-primary-400));">?</kbd>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid hsl(var(--color-border-default)); padding-bottom:var(--space-2);">
+            <span style="font-size: var(--text-sm); font-weight:600; color:hsl(var(--text-primary));">Close Active Modal / Drawer</span>
+            <kbd style="background: hsl(var(--color-bg-surface)); border:1px solid hsl(var(--color-border-default)); padding:2px 6px; border-radius:var(--radius-sm); font-size:11px; font-weight:bold; color:hsl(var(--color-primary-400));">Esc</kbd>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       COMMAND PALETTE OVERLAY
+       ══════════════════════════════════════════════════════════ -->
+  <div id="command-palette" class="drawer-overlay" role="dialog"
+       aria-modal="true" aria-labelledby="palette-title" style="z-index: 10000; align-items: flex-start; padding-top: 10vh;">
+    <div class="drawer-content" style="max-width: 600px; border-radius: var(--radius-lg); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);">
+      <div class="drawer-header" style="border-bottom: none; padding-bottom: 0;">
+        <h3 id="palette-title" style="font-size:var(--text-sm); text-transform:uppercase; letter-spacing:0.05em; color:hsl(var(--color-primary-400));">Command Palette</h3>
+        <button id="btn-close-palette" class="topbar-icon-btn" aria-label="Close palette">
+          <svg style="width:18px;height:18px;" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
+      </div>
+      <div class="drawer-body" style="padding: var(--space-4);">
+        <input type="text" id="palette-input" class="form-control" placeholder="Type a command or quick action..." style="font-size: 16px; padding: 12px; margin-bottom: var(--space-3); border-color: hsl(var(--color-primary-400));" autocomplete="off" />
+        <div id="palette-suggestions" style="max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-1);">
+          <!-- Suggestions injected here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main JS orchestrator ──────────────────────────────── -->
+  <script type="module" src="/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+﻿[
+    {
+        "id":  "sett-default",
+        "tenantId":  "tenant-default",
+        "approvalThresholdPurchase":  10000,
+        "requireSupervisorLeaveAppr":  true,
+        "taxRateDefault":  18,
+        "updatedAt":  "2026-05-25T23:30:00Z"
+    }
+]

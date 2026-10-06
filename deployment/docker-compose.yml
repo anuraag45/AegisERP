@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  # 1. AegisERP core application container (Linux PowerShell Core)
+  aegis_erp:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    container_name: aegis_erp_app
+    restart: unless-stopped
+    expose:
+      - "8080"
+    environment:
+      - AEGIS_PORT=8080
+      - AEGIS_BIND_HOST=+
+      # PostgreSQL configuration context (in case of switching from JSON to DB mode)
+      - AEGIS_PG_HOST=aegis_db
+      - AEGIS_PG_PORT=5432
+      - AEGIS_PG_DATABASE=aegis_erp
+      - AEGIS_PG_USER=postgres
+      - AEGIS_PG_PASSWORD=Admin@123
+    volumes:
+      # Persist JSON databases to local directory
+      - aegis_json_db:/app/database
+    depends_on:
+      - aegis_db
+    networks:
+      - aegis_network
+
+  # 2. Hardened Relational Storage (PostgreSQL 15)
+  aegis_db:
+    image: postgres:15-alpine
+    container_name: aegis_erp_db
+    restart: unless-stopped
+    expose:
+      - "5432"
+    environment:
+      - POSTGRES_DB=aegis_erp
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=Admin@123
+    volumes:
+      # Persist relational tablespace securely
+      - aegis_pg_data:/var/lib/postgresql/data
+    networks:
+      - aegis_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d aegis_erp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 3. Secure Reverse Proxy and TLS Gateway (Nginx)
+  nginx:
+    image: nginx:alpine
+    container_name: aegis_nginx_proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Bind proxy and SSL certificates
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - aegis_erp
+    networks:
+      - aegis_network
+
+networks:
+  aegis_network:
+    driver: bridge
+
+volumes:
+  aegis_json_db:
+    name: aegis_json_db
+  aegis_pg_data:
+    name: aegis_pg_data

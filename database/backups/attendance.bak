@@ -1,0 +1,24 @@
+﻿[
+    {
+        "id":  "attn-1",
+        "employeeId":  "emp-1",
+        "date":  "2026-05-25",
+        "checkIn":  "08:52:10",
+        "checkOut":  "17:30:15",
+        "checkInIp":  "127.0.0.1",
+        "checkOutIp":  "127.0.0.1",
+        "status":  "Present",
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "attn-2",
+        "employeeId":  "emp-2",
+        "date":  "2026-05-25",
+        "checkIn":  "09:22:45",
+        "checkOut":  "17:05:00",
+        "checkInIp":  "127.0.0.1",
+        "checkOutIp":  "127.0.0.1",
+        "status":  "Late",
+        "tenantId":  "tenant-default"
+    }
+]

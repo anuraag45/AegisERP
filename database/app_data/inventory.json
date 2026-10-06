@@ -1,0 +1,14 @@
+﻿[
+    {
+        "id":  "b84296b0-d3cb-4db0-92c3-944972b9a8b6",
+        "sku":  "HW-SVR-985",
+        "name":  "Intel Xeon ",
+        "category":  "Processor",
+        "quantity":  1000,
+        "min_alert_threshold":  98,
+        "price":  8900,
+        "vendor_id":  "VND-DEFAULT",
+        "tenantId":  "tenant-default",
+        "created_at":  "2026-06-01T22:45:00Z"
+    }
+]

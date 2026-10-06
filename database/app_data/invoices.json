@@ -1,0 +1,20 @@
+﻿[
+    {
+        "id":  "a901c712-a89d-4289-8432-74de5c2c8111",
+        "invoiceNumber":  "INV-20260601-1",
+        "customerName":  "Pinak Power",
+        "amount":  87690000,
+        "tax":  15784200,
+        "status":  "Unpaid",
+        "dueDate":  "2026-07-01",
+        "items":  [
+                      {
+                          "description":  "power karva no charge",
+                          "qty":  1,
+                          "price":  87690000,
+                          "tax_rate":  18
+                      }
+                  ],
+        "tenantId":  "tenant-default"
+    }
+]

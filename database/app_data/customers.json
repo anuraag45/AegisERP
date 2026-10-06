@@ -1,0 +1,11 @@
+﻿[
+    {
+        "id":  "cust-1bf6f67a",
+        "name":  "Pinak Power",
+        "email":  "pinak@powerkare.com",
+        "phone":  "6942002000",
+        "address":  "South Ghuma,Vedant nagar",
+        "status":  "Active",
+        "tenantId":  "tenant-default"
+    }
+]

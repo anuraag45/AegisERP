@@ -1,0 +1,13 @@
+﻿[
+    {
+        "id":  "4a49605b-e72b-42b9-ab80-4e132549f3fe",
+        "date":  "2026-06-01",
+        "account":  "Accounts Receivable",
+        "debit":  103474200,
+        "credit":  0,
+        "description":  "Invoice INV-20260601-1 issued to Pinak Power",
+        "refType":  "Invoice",
+        "refId":  "a901c712-a89d-4289-8432-74de5c2c8111",
+        "tenantId":  "tenant-default"
+    }
+]

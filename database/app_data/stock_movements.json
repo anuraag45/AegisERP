@@ -1,0 +1,12 @@
+﻿[
+    {
+        "id":  "6059f30e-54ed-46b5-93bf-90d6e01a9945",
+        "productId":  "b84296b0-d3cb-4db0-92c3-944972b9a8b6",
+        "changeQty":  1000,
+        "type":  "IN",
+        "user":  "admin",
+        "remarks":  "Initial Stock Seeding",
+        "timestamp":  "2026-06-01T22:45:00Z",
+        "tenantId":  "tenant-default"
+    }
+]

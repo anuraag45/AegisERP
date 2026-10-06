@@ -1,0 +1,24 @@
+﻿[
+    {
+        "id":  "leave-1",
+        "employeeId":  "emp-1",
+        "startDate":  "2026-06-01",
+        "endDate":  "2026-06-05",
+        "type":  "Annual Leave",
+        "status":  "Approved",
+        "approvedBy":  "admin",
+        "remarks":  "Family vacation plan approved.",
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "leave-2",
+        "employeeId":  "emp-3",
+        "startDate":  "2026-06-10",
+        "endDate":  "2026-06-11",
+        "type":  "Casual Leave",
+        "status":  "Pending",
+        "approvedBy":  null,
+        "remarks":  "Personal routine checkup.",
+        "tenantId":  "tenant-default"
+    }
+]

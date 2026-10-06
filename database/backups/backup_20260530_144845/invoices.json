@@ -1,0 +1,359 @@
+﻿[
+    {
+        "id":  "inv-1",
+        "invoiceNumber":  "INV-20260520-1",
+        "customerName":  "Hyperion Solutions Inc",
+        "amount":  12500,
+        "tax":  2250,
+        "status":  "Paid",
+        "dueDate":  "2026-06-20",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "description":  "Enterprise Software Consultation (50 hours)",
+                                        "qty":  50,
+                                        "price":  250.0,
+                                        "tax_rate":  18
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "inv-2",
+        "invoiceNumber":  "INV-20260525-2",
+        "customerName":  "Aether Tech Labs",
+        "amount":  4800,
+        "tax":  864,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-25",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "description":  "Secure Server Custom Assembly Services",
+                                        "qty":  2,
+                                        "price":  2400.0,
+                                        "tax_rate":  18
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "5d4e6982-cc6f-4f1c-965b-c6652440c932",
+        "invoiceNumber":  "INV-20260526-3",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "69d75272-a353-4f2e-8eed-23665f2323a6",
+        "invoiceNumber":  "INV-20260526-4",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "613fd44a-c47b-4b00-bfea-899808c63c3e",
+        "invoiceNumber":  "INV-20260526-5",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "76b05559-f19b-48af-9b5e-b809506db34d",
+        "invoiceNumber":  "INV-20260526-6",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "e6363512-eb42-4cec-bcbe-9766eff609a2",
+        "invoiceNumber":  "INV-20260526-7",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "8dd2f729-fbb9-4cef-a0e2-97495db14208",
+        "invoiceNumber":  "INV-20260530-8",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "6b69d0e8-4be2-44ee-90e1-638d79e9858f",
+        "invoiceNumber":  "INV-20260530-9",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "beb5f001-8d5e-444f-b51e-e916258e46f7",
+        "invoiceNumber":  "INV-20260530-10",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "0c80236f-02f7-4812-8ca0-4a59ef73e252",
+        "invoiceNumber":  "INV-20260530-11",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "8075b4d4-06cc-4070-a3f8-5a5c574441d4",
+        "invoiceNumber":  "INV-20260530-12",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "8c164d8d-248f-43e7-91b1-1eb3e792695e",
+        "invoiceNumber":  "INV-20260530-13",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "3ab1d4de-3db6-46f0-8c35-a8fd366f8047",
+        "invoiceNumber":  "INV-20260530-14",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "a97633cc-ea91-406c-a6cd-3b76469e7e3e",
+        "invoiceNumber":  "INV-20260530-15",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "fc1278ae-87fa-4dd9-ac3d-2645dd2ff789",
+        "invoiceNumber":  "INV-20260530-16",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    },
+    {
+        "id":  "35b9d4d6-9470-43c9-84cf-3a8389281f07",
+        "invoiceNumber":  "INV-20260530-17",
+        "customerName":  "Vandelay Industries",
+        "amount":  500,
+        "tax":  90,
+        "status":  "Unpaid",
+        "dueDate":  "2026-06-30",
+        "items":  {
+                      "value":  [
+                                    {
+                                        "price":  500,
+                                        "tax_rate":  18,
+                                        "description":  "Services",
+                                        "qty":  1
+                                    }
+                                ],
+                      "Count":  1
+                  },
+        "tenantId":  "tenant-default"
+    }
+]
