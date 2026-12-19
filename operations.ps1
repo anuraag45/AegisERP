@@ -1,4 +1,4 @@
-# Operations run inside the single synchronous JSON listener.
+# Drafts expire in server memory. Confirmations are persisted in PostgreSQL.
 $script:proposals = @{}
 $script:tools = @{
     low = 'read'
@@ -34,7 +34,7 @@ function Get-Plan([string]$question) {
         )
     } | ConvertTo-Json -Depth 5
     $timeout = 6
-    if ($env:AEGIS_AI_TIMEOUT) { $timeout = [math]::Max(1,[math]::Min(12,[int]$env:AEGIS_AI_TIMEOUT)) }
+    if ($env:AEGIS_AI_TIMEOUT) { $timeout = [math]::Max(1,[math]::Min(120,[int]$env:AEGIS_AI_TIMEOUT)) }
     try {
         $response = Invoke-RestMethod -Uri $env:AEGIS_AI_URL -Method Post -ContentType application/json -Headers $headers -Body $payload -TimeoutSec $timeout -MaximumRedirection 0
         $plan = ConvertFrom-Json $response.choices[0].message.content
@@ -43,6 +43,42 @@ function Get-Plan([string]$question) {
 }
 
 function Invoke-Operations($session,$body,$ip) {
+    if ($global:StorageEngine -ne 'postgres') {throw 'postgres_required'}
+    $resolvedPlan=$null
+    if ($body.action -eq 'ask') {
+        # Keep network I/O outside the stock transaction and re-check access on return.
+        $resolvedPlan=Get-Plan $body.question
+    }
+    $repo=$global:Repo
+    $conn=$repo.GetConnection()
+    try {
+        $conn.Open()
+        $repo.CurrentConnection=$conn
+        $repo.CurrentTransaction=$conn.BeginTransaction()
+        # The existing audit chain is global. Serialize commits to preserve its order.
+        $null=Invoke-OrderSQL 'SELECT pg_advisory_xact_lock(732211)'
+        $null=Invoke-OrderSQL 'LOCK TABLE inventory,operations_orders IN SHARE ROW EXCLUSIVE MODE'
+        $answer=Invoke-OrderTransaction $session $body $ip $resolvedPlan
+        $repo.CurrentTransaction.Commit()
+        return $answer
+    } catch {
+        if ($repo.CurrentTransaction) {try {$repo.CurrentTransaction.Rollback()} catch {}}
+        $errorRecord=$_
+        if ($repo.CurrentTransaction) {
+            $repo.CurrentTransaction=$conn.BeginTransaction()
+            $null=Invoke-OrderSQL 'SELECT pg_advisory_xact_lock(732211)'
+            Write-AuditLog $session.userId $session.username $session.tenantId 'OPS_denied' operations ([guid]::NewGuid().ToString()) 'Operation rejected or rolled back' $ip
+            $repo.CurrentTransaction.Commit()
+        }
+        throw $errorRecord
+    } finally {
+        $repo.CurrentTransaction=$null
+        $repo.CurrentConnection=$null
+        $conn.Dispose()
+    }
+}
+
+function Invoke-OrderTransaction($session,$body,$ip,$resolvedPlan) {
     $id = [guid]::NewGuid().ToString()
     $tool = 'unknown'
     $result = 'denied'
@@ -51,17 +87,27 @@ function Invoke-Operations($session,$body,$ip) {
     $uid = $session.userId
     $record = ''
     try {
-        if ($global:StorageEngine -ne 'json') {throw 'json_required'}
+
         $user = Get-Collection users | Where-Object { $_.id -eq $uid -and $_.tenant_ids -contains $tenant }
         if (!$user -or $user.role -notin 'Manager','Admin','Super-Admin','Employee') {throw 'forbidden'}
+        $orders = @(Read-Orders $tenant)
         $key = "$tenant/$uid"
         $confirm = $false
         switch ($body.action) {
             'ask' {
                 $model = $env:AEGIS_AI_MODEL
-                $plan = Get-Plan $body.question
+                $plan = $resolvedPlan
             }
             'confirm' {
+                if ($user.role -eq 'Employee') {throw 'forbidden'}
+                if ($body.id -isnot [string]) {throw 'expired'}
+                $done=$orders | Where-Object {($_.id -eq $body.id -and $_.createdBy -eq $uid) -or ($_.receipt -eq $body.id -and $_.completedBy -eq $uid)}
+                if ($done) {
+                    $result='replay'
+                    $id=$body.id
+                    $tool=$done.kind
+                    return @{tool=$tool;rows=@($done);replay=$true}
+                }
                 $prior = $script:proposals[$key]
                 if (!$prior -or $body.id -isnot [string] -or $prior.id -ne $body.id -or $prior.expiry -lt [datetime]::UtcNow) {throw 'expired'}
                 $plan = $prior.plan
@@ -79,12 +125,12 @@ function Invoke-Operations($session,$body,$ip) {
         if ($script:tools[$tool] -eq 'read') {
             $rows = @(switch ($tool) {
                 low {$stock | Where-Object {$_.quantity -le $_.min_alert_threshold} | Select-Object sku,quantity,min_alert_threshold,vendor_id}
-                pending {$stock.orders | Where-Object status -eq 'pending'}
+                pending {$orders | Where-Object status -eq 'pending'}
                 movements {
                     Get-Collection stock_movements | Where-Object tenantId -eq $tenant | Select-Object productId,type,changeQty,timestamp
-                    $stock.orders | Where-Object status -eq 'complete'
+                    $orders | Where-Object status -eq 'complete'
                 }
-                sales {$stock.orders | Where-Object kind -eq 'sale'}
+                sales {$orders | Where-Object kind -eq 'sale'}
             })
             $result = 'read'
             return @{tool=$tool;rows=$rows;model=$model}
@@ -93,6 +139,7 @@ function Invoke-Operations($session,$body,$ip) {
         if ($plan.sku -isnot [string] -or !$plan.sku.Trim()) {throw 'missing_sku'}
         $item = $stock | Where-Object sku -eq $plan.sku
         if (!$item -or $item.Count -ne 1) {throw 'unknown_sku'}
+        $item | Add-Member -NotePropertyName orders -NotePropertyValue @($orders | Where-Object product -eq $item.id)
         $record = $item.id
         $old = [long]$item.quantity
         $next = $old
@@ -146,11 +193,12 @@ function Invoke-Operations($session,$body,$ip) {
             $change | Add-Member completedBy $uid
             $change | Add-Member completedAt ([datetime]::UtcNow.ToString('o'))
         }
-        $item.quantity = $next
-        $null = Save-Collection inventory $inventory
+        Save-OrderChange $item $change $tool $uid $tenant $id
         $result = 'confirmed'
         return @{tool=$tool;rows=@($change);model=$model}
     } finally {
-        Write-AuditLog $uid $session.username $tenant "OPS_$result" operations $id "tool=$tool model=$model item=$record" $ip
+        if ($result -ne 'denied') {
+            Write-AuditLog $uid $session.username $tenant "OPS_$result" operations $id "tool=$tool model=$model item=$record" $ip
+        }
     }
 }

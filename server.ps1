@@ -16,7 +16,7 @@ if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
 $PORT = if ($null -ne $env:AEGIS_PORT) { [int]$env:AEGIS_PORT } else { 8080 }
 $BASE_DIR = $BasePath
 $PUBLIC_DIR = Join-Path $BASE_DIR "public"
-$DB_DIR = if ($env:AEGIS_DATA) { $env:AEGIS_DATA } else { Join-Path $BASE_DIR "database" }
+$DB_DIR = if ($env:AEGIS_DATA) { $env:AEGIS_DATA } else { Join-Path $BASE_DIR ".local-demo" }
 . "$BasePath/operations.ps1"
 if ($PSVersionTable.PSVersion -ge [version]'7.5') { $PSDefaultParameterValues['ConvertFrom-Json:DateKind']='String' }
 $global:DB_DIR = $DB_DIR
@@ -33,29 +33,11 @@ $global:RateLimits = @{}     # IP -> List of DateTime requests
 $global:LockObjects = @{}    # CollectionName -> LockObject for mutual exclusion
 $global:PendingMfa = @{}     # MfaToken -> PendingSessionInfo (UserId, Username, Role, TenantId, Code, Expires)
 
+. "$PSScriptRoot/database-operations.ps1"
 function Import-PostgreSqlDriver {
-    $libDir = Join-Path $BasePath "npgsql_lib"
-    $dllPath = Join-Path $libDir "Npgsql.dll"
-    if (-not (Test-Path $dllPath)) {
-        Write-Host "Acquiring PostgreSQL ADO.NET Npgsql driver from NuGet..." -ForegroundColor Cyan
-        New-Item -ItemType Directory -Force -Path $libDir | Out-Null
-        $url = "https://www.nuget.org/api/v2/package/Npgsql/3.1.10"
-        $zipPath = Join-Path $BasePath "npgsql.zip"
-        
-        $wc = New-Object System.Net.WebClient
-        $wc.DownloadFile($url, $zipPath)
-        
-        Expand-Archive -Path $zipPath -DestinationPath $libDir -Force
-        $extractedDll = Join-Path $libDir "lib\net45\Npgsql.dll"
-        if (Test-Path $extractedDll) {
-            Copy-Item $extractedDll $dllPath -Force
-        }
-        
-        Remove-Item $zipPath -Force
-        Get-ChildItem $libDir | Where-Object { $_.Name -ne "Npgsql.dll" } | Remove-Item -Recurse -Force
-        Write-Host "Npgsql driver successfully loaded." -ForegroundColor Green
+    foreach ($name in 'Microsoft.Extensions.DependencyInjection.Abstractions','Microsoft.Extensions.Logging.Abstractions','Npgsql') {
+        [void][Reflection.Assembly]::LoadFrom("$PSScriptRoot/.drivers/$name.dll")
     }
-    [System.Reflection.Assembly]::LoadFrom($dllPath) | Out-Null
 }
 
 # ==========================================
@@ -347,7 +329,6 @@ function Map-RowToObj {
         
         if ($Mapping.table -eq "users" -and $f.col -eq "mfa_enabled") {
             $valType = if ($null -ne $val) { $val.GetType().FullName } else { "null" }
-            Write-Log "[DIAGNOSTIC] Map-RowToObj: table=$($Mapping.table), col=$($f.col), val=$val (type=$valType)" "INFO"
         }
         
         # Deserialize invoices items specifically
@@ -469,51 +450,10 @@ class PostgreSqlRepository : Repository {
     [object]$CurrentTransaction
     
     PostgreSqlRepository() {
-        $this.CreateDatabaseIfNotExist()
         $this.InitializeSchema()
     }
-    
-    [object] GetConnection() {
-        $pgHost = if ($null -ne $env:AEGIS_PG_HOST) { $env:AEGIS_PG_HOST } else { "localhost" }
-        $port = if ($null -ne $env:AEGIS_PG_PORT) { $env:AEGIS_PG_PORT } else { "5432" }
-        $db = if ($null -ne $env:AEGIS_PG_DATABASE) { $env:AEGIS_PG_DATABASE } else { "aegis_erp" }
-        $user = if ($null -ne $env:AEGIS_PG_USER) { $env:AEGIS_PG_USER } else { "postgres" }
-        $pass = if ($null -ne $env:AEGIS_PG_PASSWORD) { $env:AEGIS_PG_PASSWORD } else { "Admin@123" }
-        
-        $connStr = "Server=$pgHost;Port=$port;Database=$db;User Id=$user;Password=$pass;Pooling=true;MinPoolSize=1;MaxPoolSize=20;"
-        return New-Object Npgsql.NpgsqlConnection($connStr)
-    }
-    
-    [void] CreateDatabaseIfNotExist() {
-        $pgHost = if ($null -ne $env:AEGIS_PG_HOST) { $env:AEGIS_PG_HOST } else { "localhost" }
-        $port = if ($null -ne $env:AEGIS_PG_PORT) { $env:AEGIS_PG_PORT } else { "5432" }
-        $db = if ($null -ne $env:AEGIS_PG_DATABASE) { $env:AEGIS_PG_DATABASE } else { "aegis_erp" }
-        $user = if ($null -ne $env:AEGIS_PG_USER) { $env:AEGIS_PG_USER } else { "postgres" }
-        $pass = if ($null -ne $env:AEGIS_PG_PASSWORD) { $env:AEGIS_PG_PASSWORD } else { "Admin@123" }
-        
-        $connStr = "Server=$pgHost;Port=$port;Database=postgres;User Id=$user;Password=$pass;"
-        $conn = New-Object Npgsql.NpgsqlConnection($connStr)
-        try {
-            $conn.Open()
-            $cmd = New-Object Npgsql.NpgsqlCommand("SELECT COUNT(*) FROM pg_database WHERE datname = @dbName", $conn)
-            $cmd.Parameters.AddWithValue("@dbName", $db) | Out-Null
-            $count = $cmd.ExecuteScalar()
-            
-            if ([int]$count -eq 0) {
-                Write-Host "Database '$db' does not exist. Creating database..." -ForegroundColor Yellow
-                $createCmd = New-Object Npgsql.NpgsqlCommand("CREATE DATABASE $db", $conn)
-                $null = $createCmd.ExecuteNonQuery()
-                Write-Host "Database '$db' created successfully." -ForegroundColor Green
-            }
-        }
-        catch {
-            Write-Host "[WARNING] CreateDatabaseIfNotExist failed: $_" -ForegroundColor Yellow
-        }
-        finally {
-            $conn.Close()
-        }
-    }
-    
+    [object] GetConnection() {return New-DatabaseConnection}
+
     [void] InitializeSchema() {
         $conn = $this.GetConnection()
         try {
@@ -721,6 +661,7 @@ CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 CREATE INDEX IF NOT EXISTS idx_ledger_tenant ON ledger(tenant_id);
 CREATE INDEX IF NOT EXISTS idx_stock_movements_prod ON stock_movements(product_id);
 "@
+                $sql += [Environment]::NewLine + (Get-Content "$PSScriptRoot/001-orders.sql" -Raw)
                 $cmd = New-Object Npgsql.NpgsqlCommand($sql, $conn, $transaction)
                 $null = $cmd.ExecuteNonQuery()
                 $transaction.Commit()
@@ -846,7 +787,6 @@ CREATE INDEX IF NOT EXISTS idx_stock_movements_prod ON stock_movements(product_i
                         if ($collectionName -eq "users" -and $colName -eq "mfa_enabled") {
                             $valType = if ($null -ne $val) { $val.GetType().FullName } else { "null" }
                             $dbValType = if ($null -ne $dbVal) { $dbVal.GetType().FullName } else { "null" }
-                            Write-Log "[DIAGNOSTIC] SaveCollection for users: username=$($item.username), propName=$propName, val=$val (type=$valType), dbVal=$dbVal (type=$dbValType)" "INFO"
                         }
                     }
                     
@@ -863,7 +803,6 @@ CREATE INDEX IF NOT EXISTS idx_stock_movements_prod ON stock_movements(product_i
                     
                     $cmd.CommandText = $sql
                     if ($collectionName -eq "users") {
-                        Write-Log "[DIAGNOSTIC] SaveCollection SQL for users: $sql" "INFO"
                     }
                     $null = $cmd.ExecuteNonQuery()
                 }
@@ -1144,16 +1083,7 @@ class PostgreSqlSessionRepository : SessionRepository {
         # Schema is initialized on startup
     }
     
-    [object] GetConnection() {
-        $pgHost = if ($null -ne $env:AEGIS_PG_HOST) { $env:AEGIS_PG_HOST } else { "localhost" }
-        $port = if ($null -ne $env:AEGIS_PG_PORT) { $env:AEGIS_PG_PORT } else { "5432" }
-        $db = if ($null -ne $env:AEGIS_PG_DATABASE) { $env:AEGIS_PG_DATABASE } else { "aegis_erp" }
-        $user = if ($null -ne $env:AEGIS_PG_USER) { $env:AEGIS_PG_USER } else { "postgres" }
-        $pass = if ($null -ne $env:AEGIS_PG_PASSWORD) { $env:AEGIS_PG_PASSWORD } else { "Admin@123" }
-        
-        $connStr = "Server=$pgHost;Port=$port;Database=$db;User Id=$user;Password=$pass;Pooling=true;MinPoolSize=1;MaxPoolSize=20;"
-        return New-Object Npgsql.NpgsqlConnection($connStr)
-    }
+    [object] GetConnection() {return New-DatabaseConnection}
     
     [object] GetSession([string]$token) {
         $conn = $this.GetConnection()
@@ -1351,10 +1281,26 @@ VALUES (@token, @userId, @username, @role, @tenantId, @issuedAt, @lastActivity, 
     }
 }
 
-$global:StorageEngine = if ($null -ne $env:AEGIS_STORAGE_ENGINE) { $env:AEGIS_STORAGE_ENGINE.ToLower() } else { "json" }
+$global:StorageEngine = if ($null -ne $env:AEGIS_STORAGE_ENGINE) { $env:AEGIS_STORAGE_ENGINE.ToLower() } else { "postgres" }
 
+if ($global:StorageEngine -notin 'json','postgres') {throw 'Invalid storage engine'}
+if ($PORT -lt 1 -or $PORT -gt 65535) {throw 'Invalid port'}
+if ($env:AEGIS_AI_URL) {
+    $endpoint=[uri]$env:AEGIS_AI_URL
+    if (!$endpoint.IsAbsoluteUri -or $endpoint.UserInfo -or ($endpoint.Scheme -ne 'https' -and !($endpoint.Scheme -eq 'http' -and $endpoint.IsLoopback))) {throw 'AI URL requires HTTPS or loopback HTTP'}
+    if (!$env:AEGIS_AI_MODEL) {throw 'Missing AI model'}
+}
 if ($global:StorageEngine -eq "postgres") {
     Import-PostgreSqlDriver
+    if ($env:AEGIS_SCHEMA -cmatch '^test_[a-f0-9]{32}$') {
+        $tmp=New-DatabaseConnection
+        try {
+            $tmp.Open()
+            $init=$tmp.CreateCommand()
+            $init.CommandText="CREATE SCHEMA IF NOT EXISTS $env:AEGIS_SCHEMA"
+            $null=$init.ExecuteNonQuery()
+        } finally {$tmp.Dispose()}
+    }
     $global:Repo = [PostgreSqlRepository]::new()
     $global:SessionRepo = [PostgreSqlSessionRepository]::new()
 } else {
@@ -1753,6 +1699,7 @@ function Write-AuditLog {
         $null = Save-Collection "audit_logs" $logs
     }
     catch {
+        if ($global:StorageEngine -eq "postgres") {throw}
         Write-Log "Failed to write audit log: $_" "ERROR"
     }
 }
@@ -2048,7 +1995,7 @@ function Start-PostgreSqlDataMigration {
 }
 
 function Initialize-Database {
-    if ($global:StorageEngine -eq "postgres") {
+    if ($global:StorageEngine -eq "postgres" -and $env:AEGIS_IMPORT_JSON -eq "yes") {
         Start-PostgreSqlDataMigration
     }
     
@@ -2301,6 +2248,10 @@ function Handle-ApiRequest {
         }
     }
     
+    if ($path -eq '/api/operations' -and ($Request.ContentLength64 -gt 4096 -or $Request.ContentLength64 -lt 0)) {
+        Send-Response $Response 413 '{"error":"Invalid operation size"}'
+        return
+    }
     # Read Body
     $bodyRaw = Get-RequestBody $Request
     $body = $null
@@ -2867,7 +2818,7 @@ function Handle-ApiRequest {
             $global:SessionRepo.RevokeSession($body.tokenRaw)
             
             # Security Event: Session revocation
-            Write-AuditLog -UserId $session.userId -Username $session.username -TenantId $session.tenantId -Action "REVOKE_SESSION" -EntityType "users" -EntityId $session.userId -Details "Terminated active session token $($body.tokenRaw.Substring(0,8))..." -IPAddress $clientIP
+            Write-AuditLog -UserId $session.userId -Username $session.username -TenantId $session.tenantId -Action "REVOKE_SESSION" -EntityType "users" -EntityId $session.userId -Details "Terminated active session" -IPAddress $clientIP
             
             Send-Response $Response 200 (ConvertTo-Json @{ success = $true })
         } else {
@@ -3938,14 +3889,24 @@ function Start-Server {
             
             # Synchronous high-speed API & File Router
             try {
-                if ($request.Url.LocalPath.StartsWith("/api/")) {
+                if ($request.Url.LocalPath -eq '/healthz') {
+                    try {
+                        $conn=New-DatabaseConnection
+                        $conn.Open()
+                        $cmd=$conn.CreateCommand()
+                        $cmd.CommandText='SELECT version FROM schema_migrations WHERE version=1'
+                        if ($cmd.ExecuteScalar() -ne 1) {throw 'migration missing'}
+                        Send-Response $response 200 '{"ready":true}'
+                    } catch {Send-Response $response 503 '{"ready":false}'}
+                    finally {if ($conn) {$conn.Dispose()}}
+                } elseif ($request.Url.LocalPath.StartsWith("/api/")) {
                     Handle-ApiRequest $request $response
                 } else {
                     Handle-StaticFile $request $response
                 }
             }
             catch {
-                Write-Log "Error routing request $($request.Url.LocalPath): $_" "ERROR"
+                Write-Log "Request failed for $($request.Url.LocalPath)" "ERROR"
                 try {
                     Send-Response $response 500 (ConvertTo-Json @{ error = "Internal Server Error" })
                 }
