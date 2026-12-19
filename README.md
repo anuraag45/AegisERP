@@ -1,25 +1,43 @@
 # AegisERP
-AegisERP is a modern enterprise resource planning (ERP) platform featuring CRM, Inventory Management, Vendor Management, Human Resources, Finance, Asset Management, Audit Logging, Role-Based Access Control, Multi-Factor Authentication, PostgreSQL support, and a responsive enterprise-grade UI.
 
-## Orders and operations demo
+PowerShell REST server and browser SPA for tenant-scoped inventory, customers, vendors and order operations. The assistant interprets questions using an optional OpenAI-compatible endpoint. Only on-server tools can read business records or propose a purchase.
 
-Use PowerShell 7.5 or newer on Windows. Run one local listener and choose an isolated empty directory. The historical repository includes tracked data, session files and bundled database binaries. Do not publish those files, run the bundled binaries or reuse the historical credentials. The following uses the JSON repository only. For the local demo copy just server.ps1, operations.ps1 and public into a clean directory or run from this checkout with AEGIS_DATA set.
+## Local setup
+
+Use PowerShell 7.6, a clean PostgreSQL database named `aegis` and a role allowed to create tables in that database. For local work the connection defaults to postgres on 127.0.0.1 port 5432. Set process environment variables as needed using .env.example as a reference. The server does not load dotenv files.
 
 ```powershell
-$env:AEGIS_DATA = "$PWD/.local-demo"
-$env:AEGIS_STORAGE_ENGINE = "json"
-$env:AEGIS_INITIAL_PASSWORD = Read-Host -MaskInput "Choose at least 12 characters"
-pwsh -NoProfile -File ./server.ps1
+pwsh -File install-driver.ps1
+$env:AEGIS_PG_PASSWORD = Read-Host -MaskInput "Postgres password"
+$env:AEGIS_INITIAL_PASSWORD = Read-Host -MaskInput "New admin password (12+ characters)"
+pwsh -NoProfile -File server.ps1
 ```
 
-Visit http://localhost:8080 with username admin. The password seeds a fresh database only. Create a vendor and customer, then a product linked to that vendor with a quantity below its alert threshold. Open Orders & operations. Draft a purchase for its SKU, confirm it, then receive it with a separate confirmation. Draft a sale using the customer ID and available units. Employee access is read-only here.
+The installer verifies hashes for three pinned NuGet assemblies. The server creates the base schema, applies idempotent 001-orders.sql inside the schema transaction, and seeds a first admin on an empty instance. Reuse the same connection settings after restarting. Readiness at /healthz checks the migration version. Never put secrets in source files.
 
-The listener scopes inventory to the authenticated tenant. Purchases target the alert threshold plus one. Only one purchase may be open per SKU. Each preview replaces the previous proposal for that user and tenant and expires after three minutes. Confirmation rechecks membership, role, partner, quantity, and the product and partner snapshot. Inventory and embedded orders share a single atomic JSON replacement. The movement view combines completed orders with manual inventory movements. The existing audit chain records the correlation ID, actor, model, tool, item and outcome separately. Audit writes remain best-effort and are outside the stock transaction.
+Open http://localhost:8080 and sign in as admin. Add a vendor, a customer and a product linked to the vendor with stock below its threshold. Under Orders & operations, draft a purchase using its SKU. Confirm the purchase and receive it separately. Draft a sale using the customer ID and available quantity. Inspect movements and sales history.
 
-## Model and checks
+## Consistency and model boundary
 
-Set environment variables in PowerShell before launch. The example file lists variable names only. AEGIS_AI_URL is a full OpenAI-compatible chat completions URL on loopback or trusted HTTPS. Set AEGIS_AI_MODEL and optionally AEGIS_AI_KEY. AEGIS_AI_TIMEOUT defaults to six seconds, capped at twelve. The synchronous server blocks during the single bounded request. Only type synthetic questions. The model sees the question and tool definitions, never stored rows. It may choose low stock, open purchases, sales history, movements or a reorder draft. The server validates its plan and returns actual records. No write tool is exposed to the model. Manual controls work without configuration.
+A draft expires after three minutes or on server restart. One outstanding draft is kept per user and tenant. Confirmation reloads permissions and business records, checks the product, partner and order history snapshot, and applies the stock change, order and audit hash in one PostgreSQL transaction. Each product permits one pending purchase. The replenishment target is one unit above its minimum. Receipt increments stock once. Sales deduct stock immediately. Completed confirmation IDs survive restarts. Replaying one returns the persisted order, whose status may have advanced since the original action.
 
-Run `pwsh -NoProfile -File ./evaluate.ps1` in a separate process. This seeds isolated synthetic JSON files under the system temporary directory, checks policy decisions, stale writes, receipt, sale, audit and provider doubles, and writes public/operations-report.json with expected and actual outcomes and elapsed milliseconds. The checks measure control behavior only. No model accuracy has been measured. The historical test.ps1 also resets storage and can purge PostgreSQL tables. Only run that suite inside a disposable, isolated environment.
+Configure AEGIS_AI_URL with a complete chat completions endpoint on loopback or HTTPS, AEGIS_AI_MODEL and optionally AEGIS_AI_KEY. The timeout defaults to six seconds and is capped at 120. Only use synthetic questions. The provider sees the question and tool definitions. The server validates the model plan, resolves records itself and allows only low stock, pending purchases, movements, sales history or a reorder draft. Neither a model nor an employee can confirm an order. Managers and admins can confirm their own proposals. Inference runs outside the stock transaction.
 
-This is a local demonstration. The order extension rejects PostgreSQL because the original relational mapping lacks embedded orders. There is no financial posting, partial fulfillment or multi-process coordination. Before external deployment, migrate orders to transactional tables, review legacy endpoints and stored credentials, isolate fresh storage, require TLS and disable all test bypasses.
+## Verification
+
+Use a disposable PostgreSQL instance. Tests create fresh test schemas and leave them for inspection. Run commands from the repository root.
+
+- `pwsh -File evaluate.ps1` exercises real PostgreSQL and provider doubles, including independent concurrent worker processes, forced constraint failure, rollback and audit verification. The deterministic report is public/operations-report.json.
+- `node browser.cjs` uses Chrome and Playwright installed in the Node module path. It starts two sequential listeners on port 18796 against the same isolated schema and verifies login, purchase, receipt, sale and persistence.
+- `pwsh -File live.ps1 -Limit 100` sends the 100 distinct labelled questions in scenarios.csv to the configured model and saves live-results.json. Only run with a local or explicitly authorized free provider. Score by exact tool and SKU. A rejected plan for an abstention counts as safe rejection. Timeouts and malformed JSON are failures. A smaller limit uses a prefix, so report the executed sample size.
+- `pwsh -File evaluate.ps1 -LiveDraft` runs a separate real draft, demotion, confirmation and replay check with the synthetic SKU ABC. It writes live-draft.json only on success.
+
+The legacy test.ps1 can purge configured databases. Never run it against a shared database.
+
+## Docker and limits
+
+Export AEGIS_INITIAL_PASSWORD and AEGIS_PG_PASSWORD, then run `docker compose -f deployment/docker-compose.yml up --build -d`. The database uses a persistent volume. Only localhost port 8080 is published. Inside Docker, localhost refers to the container. Use trusted HTTPS for a separate inference service.
+
+The checkout includes historical tracked data, private deployment artifacts and binaries. Exclude these from all releases and rotate legacy credentials. The image build uses an allowlist. Do not enable the historical JSON importer on order-bearing files. It does not translate embedded orders. Archive data separately before migrating. The order workflow requires PostgreSQL.
+
+Use one listener for this demonstration. Global transaction locking protects the shared audit chain and limits write throughput. Manual legacy inventory edits use the existing collection repository, so do not scale the HTTP server horizontally. The demo does not support partial fulfillment or automatic financial posting. Review legacy routes and configure TLS before external exposure.

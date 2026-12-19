@@ -1,0 +1,11 @@
+*
+!001-orders.sql
+!server.ps1
+!install-driver.ps1
+!operations.ps1
+!database-operations.ps1
+!public/
+!public/**
+!deployment/
+deployment/*
+!deployment/Dockerfile

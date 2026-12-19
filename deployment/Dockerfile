@@ -1,33 +1,15 @@
-# AegisERP Release Candidate Container Blueprint
-# Based on secure Linux PowerShell Core base image
-FROM mcr.microsoft.com/powershell:latest
-
-# Create non-root system group and user for secure sandbox boundary
-RUN groupadd -g 10001 aegisgroup && \
-    useradd -u 10001 -g aegisgroup -m -s /bin/bash aegisuser
-
-# Set workspace target
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS powershell
+RUN dotnet tool install --tool-path /opt/pwsh PowerShell --version 7.6.11
+FROM mcr.microsoft.com/dotnet/runtime:10.0
+COPY --from=powershell /opt/pwsh /opt/pwsh
+ENV PATH="/opt/pwsh:${PATH}"
 WORKDIR /app
-
-# Copy application assets with explicit non-root ownership settings
-COPY --chown=aegisuser:aegisgroup server.ps1 /app/server.ps1
-COPY --chown=aegisuser:aegisgroup public /app/public
-COPY --chown=aegisuser:aegisgroup database /app/database
-COPY --chown=aegisuser:aegisgroup npgsql_lib /app/npgsql_lib
-
-# Set executable read permissions for files, and write permissions for the database mount points
-RUN chmod -R 755 /app && \
-    chmod -R 775 /app/database
-
-# Switch execution bounds to non-privileged operator
-USER aegisuser
-
-# Bind default port and host headers
-ENV AEGIS_PORT=8080
-ENV AEGIS_BIND_HOST=+
-
-# Expose internal loop socket
+COPY install-driver.ps1 ./
+RUN pwsh -NoProfile -File ./install-driver.ps1 && mkdir -p .local-demo/app_data .local-demo/backups && chown -R 10001:10001 .local-demo
+COPY server.ps1 operations.ps1 database-operations.ps1 001-orders.sql ./
+COPY public/ ./public/
+USER 10001:10001
+ENV AEGIS_BIND_HOST=+ AEGIS_STORAGE_ENGINE=postgres HOME=/tmp
 EXPOSE 8080
-
-# Execute server initialization through non-interactive shell profile bypass
-ENTRYPOINT ["pwsh", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "./server.ps1"]
+HEALTHCHECK --interval=30s --timeout=10s --retries=4 CMD ["pwsh","-NoProfile","-Command","$ErrorActionPreference='Stop'; Invoke-RestMethod http://localhost:8080/healthz"]
+ENTRYPOINT ["pwsh","-NoProfile","-File","./server.ps1"]
