@@ -87,6 +87,8 @@ check 'mock malformed' {op @{action='ask';question='pending'}} provider_failure
 $script:reply='{"tool":"receive","sku":"ABC"}'
 check 'mock forbidden operation' {op @{action='ask';question='receive'}} invalid_plan
 $script:reply='{"tool":"reorder","sku":"ABC"}'
+check 'reject inferred SKU' {op @{action='ask';question='Draft replenishment'}} missing_sku
+check 'reject partial SKU' {op @{action='ask';question='Draft replenishment for ABC-200'}} missing_sku
 $proposal=op @{action='ask';question='Please draft a replenishment purchase order for SKU ABC.'}
 check 'mock AI purchase draft' {$proposal.proposal.units -eq 1 -and $proposal.proposal.sku -eq 'ABC'}
 check 'mock AI proposal needs approval' {!(op @{action='preview';tool='pending'}).rows.Count}

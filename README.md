@@ -41,3 +41,11 @@ Export AEGIS_INITIAL_PASSWORD and AEGIS_PG_PASSWORD, then run `docker compose -f
 The checkout includes historical tracked data, private deployment artifacts and binaries. Exclude these from all releases and rotate legacy credentials. The image build uses an allowlist. Do not enable the historical JSON importer on order-bearing files. It does not translate embedded orders. Archive data separately before migrating. The order workflow requires PostgreSQL.
 
 Use one listener for this demonstration. Global transaction locking protects the shared audit chain and limits write throughput. Manual legacy inventory edits use the existing collection repository, so do not scale the HTTP server horizontally. The demo does not support partial fulfillment or automatic financial posting. Review legacy routes and configure TLS before external exposure.
+
+## Local inference results
+
+The benchmark used Qwen2.5-1.5B-Instruct-Q4_K_M on CPU with node-llama-cpp 3.22.4, JSON grammar and temperature zero. Point AEGIS_AI_URL at the full chat completions route, set AEGIS_AI_MODEL to that identifier and use AEGIS_AI_TIMEOUT=90 for the shared local endpoint. No hosted calls were required.
+
+The 100-question run passed 65 cases including 8 of 15 safe rejections. It passed 1/17 low stock, 15/17 pending purchases, 16/17 movement history, 13/17 sales and 12/17 reorder drafts. Thirteen plans failed validation and 22 chose a wrong tool. Mean latency was 5,878 ms including contention with another benchmark. Two initial setup questions were retried in the full suite after prompt revision. Treat this as a development benchmark. Never rely on routing alone to authorize a change.
+
+In a separate PostgreSQL run the model proposed one unit for ABC. The server denied confirmation after demotion, accepted it after reauthorization and returned the stored order on replay. The 36 control checks include provider doubles and are independent of the 100 live classifications.

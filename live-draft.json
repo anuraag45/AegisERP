@@ -1,0 +1,10 @@
+{
+  "units": 1,
+  "confirmed": true,
+  "sku": "ABC",
+  "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+  "replay": true,
+  "tool": "reorder",
+  "ms": 3499,
+  "demotionBlocked": true
+}

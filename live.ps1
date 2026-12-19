@@ -20,6 +20,5 @@ foreach ($case in $cases) {
     $ok=@($results|Where-Object category -eq ok).Count
     $summary=@{mode='Live tool and argument selection';model=$env:AEGIS_AI_MODEL;total=$results.Count;correct=$ok;accuracy=$ok/$results.Count;meanMs=($results.ms|Measure-Object -Average).Average;cases=$results}
     $summary|ConvertTo-Json -Depth 6|Set-Content "$PSScriptRoot/live-results.json"
-    if ($category -eq 'provider_failure') { break }
 }
 $summary | Select-Object model,total,correct,accuracy,meanMs
