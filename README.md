@@ -49,3 +49,9 @@ The benchmark used Qwen2.5-1.5B-Instruct-Q4_K_M on CPU with node-llama-cpp 3.22.
 The 100-question run passed 65 cases including 8 of 15 safe rejections. It passed 1/17 low stock, 15/17 pending purchases, 16/17 movement history, 13/17 sales and 12/17 reorder drafts. Thirteen plans failed validation and 22 chose a wrong tool. Mean latency was 5,878 ms including contention with another benchmark. Two initial setup questions were retried in the full suite after prompt revision. Treat this as a development benchmark. Never rely on routing alone to authorize a change.
 
 In a separate PostgreSQL run the model proposed one unit for ABC. The server denied confirmation after demotion, accepted it after reauthorization and returned the stored order on replay. The 36 control checks include provider doubles and are independent of the 100 live classifications.
+
+## Recovery and release safety
+
+The legacy PostgreSQL 16 cluster, server distribution, account and session files, backups, and development TLS key are no longer tracked. Local copies remain on disk. Never distribute this working directory or old Git history. Historical commits still contain private state. Rotate affected credentials, revoke sessions, replace certificates and review history before publication.
+
+Use an isolated, empty database on a compatible PostgreSQL version. Inspect the private roles export and create only necessary roles with fresh credentials. Restore with `pg_restore --exit-on-error --no-owner --no-privileges -d recovery_check legacy.dump`. Verify schema, row counts and contents against the recovery manifest. This restores the legacy schema only. Apply migrations on a separate test copy before cutover. For ongoing backups use `pg_dump -Fc -d aegis -f current.dump` outside the checkout and regularly rehearse restoration.

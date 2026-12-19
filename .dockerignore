@@ -9,3 +9,4 @@
 !deployment/
 deployment/*
 !deployment/Dockerfile
+!routing.ps1

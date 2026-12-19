@@ -4,3 +4,18 @@
 .local-demo/
 *.log
 .drivers/
+# Local runtimes, private state and recovery material
+/pg_data/
+/pg_server/
+/database/
+/deployment/ssl/
+/scratch/*results.json
+*.bak
+*.dump
+*.pfx
+*.key
+*.pem
+*.tmp
+**/.env
+**/.env.*
+!**/.env.example

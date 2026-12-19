@@ -6,7 +6,7 @@ ENV PATH="/opt/pwsh:${PATH}"
 WORKDIR /app
 COPY install-driver.ps1 ./
 RUN pwsh -NoProfile -File ./install-driver.ps1 && mkdir -p .local-demo/app_data .local-demo/backups && chown -R 10001:10001 .local-demo
-COPY server.ps1 operations.ps1 database-operations.ps1 001-orders.sql ./
+COPY server.ps1 routing.ps1 operations.ps1 database-operations.ps1 001-orders.sql ./
 COPY public/ ./public/
 USER 10001:10001
 ENV AEGIS_BIND_HOST=+ AEGIS_STORAGE_ENGINE=postgres HOME=/tmp
