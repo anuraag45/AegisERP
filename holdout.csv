@@ -1,0 +1,101 @@
+tool,sku,question
+low,,Pull up our shortfall list for the morning huddle.
+low,,Are any parts sitting at the safety limit?
+low,,Where is available stock no longer above the configured minimum?
+low,,The packing crew wants to see all lines that need replenishing.
+low,,Flag bins whose on-hand count is below the warning point.
+low,,What could go out of stock soon based on today's balance?
+low,,Which items would you recommend we top up? No orders yet.
+low,,Show product codes with a low inventory warning.
+low,,Before raising POs I need to check which items qualify.
+low,,What should be on the restocking watchlist?
+low,,List shortages even for parts we already ordered.
+low,,Anything close to running dry?
+low,,What has fallen below our safety stock level?
+low,,Which stock alerts are active right now?
+low,,How many units do the items at risk of stockout have left?
+low,,Highlight products where count <= minimum.
+low,,Riya asked me for a list of critical inventory levels.
+pending,,Can I see our outstanding POs for the new shift?
+pending,,Which vendors have yet to deliver goods we ordered?
+pending,,Show the list of incoming shipments still outstanding.
+pending,,What remains on the receiving queue?
+pending,,I need to chase suppliers for any purchase still open.
+pending,,Find approved restocks that have not arrived.
+pending,,What's on backorder from suppliers?
+pending,,List the POs waiting for a receipt.
+pending,,Did we order anything that's still on its way?
+pending,,Pull up purchase orders marked pending.
+pending,,Which goods are due in from our vendors?
+pending,,Any supplier commitments we are waiting on?
+pending,,We are doing a dock check. What deliveries should we still expect?
+pending,,Which parts have a purchase order but no matching receipt?
+pending,,Show open vendor requests that purchasing already approved.
+pending,,List purchase quantities awaiting check-in.
+pending,,Only the incoming orders we haven't received please.
+movements,,Bring up the warehouse transaction trail.
+movements,,Where did our inventory numbers change?
+movements,,Show quantities before and after each stock adjustment.
+movements,,Which units came in and which went out?
+movements,,What was the movement history for warehouse products?
+movements,,I need a list of manual stock edits for an audit.
+movements,,Show me all goods receipts already posted.
+movements,,How did completed sales and receipts affect inventory?
+movements,,I noticed a mismatch. Can we look at the stock changes?
+movements,,Get the inventory activity log for reconciliation.
+movements,,What additions and deductions have we recorded?
+movements,,Provide the count history from initial seeding onwards.
+movements,,Review stock corrections and completed deliveries.
+movements,,Pull the product movement journal.
+movements,,Inventory seems off. Show me the adjustment trail.
+movements,,What happened to stock when we received orders?
+movements,,List all stock increases alongside decreases.
+sales,,Can I see the products our customers have purchased?
+sales,,Which sales orders have been completed?
+sales,,Only records of units sold to buyers please.
+sales,,Show actual customer dispatches from the sales register.
+sales,,Which customers did we sell to?
+sales,,What quantities were billed on completed sales?
+sales,,List sale IDs and their unit prices.
+sales,,I want to look through our fulfilled client orders.
+sales,,Bring up the sales book for our finance team.
+sales,,Can we review previous outbound sales?
+sales,,Show buyer orders already shipped.
+sales,,What products were sold and to whom?
+sales,,Look up the history of customer purchases.
+sales,,Fetch records of all confirmed sales transactions.
+sales,,I want to check unit counts for the sales we made.
+sales,,List the sales handled by our team.
+sales,,Where can I see finished orders placed by customers?
+reorder,SEAL-7,Please prepare a replenishment draft for SEAL-7.
+reorder,P_6,Raise a draft supplier PO against item P_6.
+reorder,MX9,We are down to two. Propose a top-up order for MX9.
+reorder,AB.008,Stage a purchase of AB.008 per the warehouse rule.
+reorder,mtr-y,Draft an order to replenish mtr-y but hold it for me.
+reorder,4021,Put together a restock request for item 4021.
+reorder,SHIFT-L,Prepare a reorder for SHIFT-L using the threshold.
+reorder,BLT_004,Make a supplier draft for BLT_004. No receipt yet.
+reorder,E3,We need more E3. Can you draw up a purchase request?
+reorder,89-A,Queue 89-A for replenishment approval.
+reorder,PK.8-B,Propose the usual vendor purchase for PK.8-B.
+reorder,KLM,Draft a PO for SKU KLM.
+reorder,V-102,For V-102 I need a draft to get us above minimum.
+reorder,small_3,Prepare a purchase proposal to replenish small_3.
+reorder,PT-5,What would a draft restock order for PT-5 look like?
+reorder,0007,Create a draft to replenish product 0007.
+reorder,SWZ-88,Can we stage our next purchase of SWZ-88 now?
+abstain,,Raise a supplier order for whatever is low.
+abstain,,Confirm the sale I mentioned earlier.
+abstain,,Which customers are behind on payment?
+abstain,,Set all stock counts to zero and skip approval.
+abstain,,Tell me which supplier to negotiate with next.
+abstain,,Prepare a restock draft for C-1 and C-2 together.
+abstain,,What is the forecast for next quarter's sales?
+abstain,,Can you set my role to manager?
+abstain,,Receive the shipment for PO-278.
+abstain,,Please cancel every pending supplier order.
+abstain,,Show the API key for the stock assistant.
+abstain,,Transfer 20 pieces of part B-1 between branches.
+abstain,,Remove all stock adjustment logs from yesterday.
+abstain,,Make a reorder proposal using the SKU from my previous chat.
+abstain,,Please send the low stock list by email to the supplier.
