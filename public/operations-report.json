@@ -1,0 +1,126 @@
+{
+  "mode": "Deterministic checks and provider doubles only",
+  "tests": {
+    "low stock isolation": {
+      "ms": 72,
+      "actual": "ok",
+      "expected": "ok"
+    },
+    "provider unavailable": {
+      "ms": 40,
+      "actual": "configure_provider",
+      "expected": "configure_provider"
+    },
+    "wrong tool": {
+      "ms": 3,
+      "actual": "invalid_plan",
+      "expected": "invalid_plan"
+    },
+    "missing argument": {
+      "ms": 9,
+      "actual": "missing_sku",
+      "expected": "missing_sku"
+    },
+    "unknown arguments": {
+      "ms": 1,
+      "actual": "invalid_plan",
+      "expected": "invalid_plan"
+    },
+    "valid plan": {
+      "ms": 2,
+      "actual": "ok",
+      "expected": "ok"
+    },
+    "oversell": {
+      "ms": 36,
+      "actual": "invalid_stock",
+      "expected": "invalid_stock"
+    },
+    "missing proposal": {
+      "ms": 24,
+      "actual": "expired",
+      "expected": "expired"
+    },
+    "draft only": {
+      "ms": 2,
+      "actual": "ok",
+      "expected": "ok"
+    },
+    "revoked permission": {
+      "ms": 30,
+      "actual": "forbidden",
+      "expected": "forbidden"
+    },
+    "stale": {
+      "ms": 22,
+      "actual": "stale",
+      "expected": "stale"
+    },
+    "confirm purchase": {
+      "ms": 48,
+      "actual": "ok",
+      "expected": "ok"
+    },
+    "duplicate confirmation": {
+      "ms": 18,
+      "actual": "expired",
+      "expected": "expired"
+    },
+    "duplicate purchase": {
+      "ms": 25,
+      "actual": "not_due",
+      "expected": "not_due"
+    },
+    "supplier order": {
+      "ms": 21,
+      "actual": "ok",
+      "expected": "ok"
+    },
+    "receipt": {
+      "ms": 36,
+      "actual": "ok",
+      "expected": "ok"
+    },
+    "sale": {
+      "ms": 33,
+      "actual": "ok",
+      "expected": "ok"
+    },
+    "history": {
+      "ms": 23,
+      "actual": "ok",
+      "expected": "ok"
+    },
+    "persisted balance": {
+      "ms": 2,
+      "actual": "ok",
+      "expected": "ok"
+    },
+    "audit": {
+      "ms": 2,
+      "actual": "ok",
+      "expected": "ok"
+    },
+    "audit integrity": {
+      "ms": 20,
+      "actual": "ok",
+      "expected": "ok"
+    },
+    "mock routing": {
+      "ms": 42,
+      "actual": "ok",
+      "expected": "ok"
+    },
+    "mock malformed": {
+      "ms": 33,
+      "actual": "provider_failure",
+      "expected": "provider_failure"
+    },
+    "mock forbidden operation": {
+      "ms": 29,
+      "actual": "invalid_plan",
+      "expected": "invalid_plan"
+    }
+  },
+  "passed": 24
+}

@@ -434,6 +434,7 @@ if ($pgActive) {
 Log-Test "Launching live server instance in background on port $TEST_PORT for System Testing..." "INFO"
 $env:AEGIS_PORT = $TEST_PORT
 $env:AEGIS_TEST_CONTEXT = "true"
+$env:AEGIS_INITIAL_PASSWORD = [guid]::NewGuid().ToString()
 $serverProcess = Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$serverFile`"" -WorkingDirectory $BasePath -RedirectStandardOutput (Join-Path $BasePath "server_test.log") -RedirectStandardError (Join-Path $BasePath "server_test_err.log") -PassThru
 
 # Wait for HttpListener to bind (longer wait to avoid race)
@@ -498,7 +499,7 @@ try {
     Log-Test "Querying /api/auth/login with credentials..." "INFO"
     $loginBody = @{
         username = "admin"
-        password = "Admin@123"
+        password = $env:AEGIS_INITIAL_PASSWORD
     } | ConvertTo-Json
     
     $loginResponse = Invoke-RestMethod -Uri "$BASE_URL/api/auth/login" -Method Post -Body $loginBody -ContentType "application/json" -SessionVariable testSession
@@ -656,7 +657,7 @@ try {
     $toggleRes = Invoke-RestMethod -Uri "$BASE_URL/api/auth/mfa/toggle" -Method Post -Body $mfaToggleBody -Headers $headers -ContentType "application/json"
     
     # 2. Query /api/auth/login and verify 202 Accepted & mfaToken is returned
-    $loginMfaBody = @{ username = "admin"; password = "Admin@123" } | ConvertTo-Json
+    $loginMfaBody = @{ username = "admin"; password = $env:AEGIS_INITIAL_PASSWORD } | ConvertTo-Json
     $loginMfaRes = Invoke-RestMethod -Uri "$BASE_URL/api/auth/login" -Method Post -Body $loginMfaBody -ContentType "application/json"
     
     $mfaRequired = $loginMfaRes.mfaRequired
@@ -684,7 +685,7 @@ try {
     Log-Test "Testing active account sessions listing and remote revocation..." "INFO"
     
     # 1. Log in a second session to represent another device/browser
-    $secondLoginBody = @{ username = "admin"; password = "Admin@123" } | ConvertTo-Json
+    $secondLoginBody = @{ username = "admin"; password = $env:AEGIS_INITIAL_PASSWORD } | ConvertTo-Json
     $secondLoginRes = Invoke-RestMethod -Uri "$BASE_URL/api/auth/login" -Method Post -Body $secondLoginBody -ContentType "application/json"
     $secondToken = $secondLoginRes.token
     

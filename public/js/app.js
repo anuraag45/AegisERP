@@ -98,6 +98,7 @@ export const store = {
 // 3. SECURE API & OFFLINE SYNC ENGINE
 // ========================================================
 export async function apiCall(endpoint, method = 'GET', body = null) {
+  if (!store.state.isOnline && endpoint === '/api/operations') throw new Error('Reconnect before using operations.')
   // If offline and request mutates database, buffer it into IndexedDB
   if (!store.state.isOnline && method !== 'GET' && !endpoint.includes('/api/auth/')) {
     const queueItem = {
@@ -295,6 +296,7 @@ function openConflictPanel(serverData, clientData) {
 // ========================================================
 const routes = {
   dashboard: () => import('./modules/dashboard.js'),
+  operations: () => import('./modules/operations.js'),
   inventory: () => import('./modules/inventory.js'),
   hr: () => import('./modules/hr.js'),
   finance: () => import('./modules/finance.js'),

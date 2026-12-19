@@ -16,7 +16,9 @@ if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
 $PORT = if ($null -ne $env:AEGIS_PORT) { [int]$env:AEGIS_PORT } else { 8080 }
 $BASE_DIR = $BasePath
 $PUBLIC_DIR = Join-Path $BASE_DIR "public"
-$DB_DIR = Join-Path $BASE_DIR "database"
+$DB_DIR = if ($env:AEGIS_DATA) { $env:AEGIS_DATA } else { Join-Path $BASE_DIR "database" }
+. "$BasePath/operations.ps1"
+if ($PSVersionTable.PSVersion -ge [version]'7.5') { $PSDefaultParameterValues['ConvertFrom-Json:DateKind']='String' }
 $global:DB_DIR = $DB_DIR
 $APP_DATA_DIR = Join-Path $DB_DIR "app_data"
 $global:APP_DATA_DIR = $APP_DATA_DIR
@@ -2055,10 +2057,11 @@ function Initialize-Database {
     if ($users.Count -eq 0) {
         Write-Log "Seeding initial super-admin user..." "SECURITY"
         $salt = Generate-Salt
-        # Default credential for first setup: admin / Admin@123
-        $hash = Get-PasswordHash "Admin@123" $salt
+        if ($env:AEGIS_INITIAL_PASSWORD.Length -lt 12) {throw 'Set AEGIS_INITIAL_PASSWORD with at least 12 characters'}
+        $hash = Get-PBKDF2Hash $env:AEGIS_INITIAL_PASSWORD $salt
         $adminUser = [PSCustomObject]@{
             id             = [Guid]::NewGuid().ToString()
+            hash_type      = "pbkdf2"
             username       = "admin"
             email          = "admin@aegiserp.com"
             password_hash  = $hash
@@ -2279,10 +2282,11 @@ function Handle-ApiRequest {
         return
     }
     
-    # Enable CORS for local testing/dev
-    $Response.Headers.Add("Access-Control-Allow-Origin", "*")
-    $Response.Headers.Add("Access-Control-Allow-Headers", "Content-Type, Authorization")
-    $Response.Headers.Add("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+    # The SPA is served from this listener. Reject cross-origin browser writes.
+    if ($Request.Headers['Origin'] -and $Request.Headers['Origin'] -ne $Request.Url.GetLeftPart([UriPartial]::Authority)) {
+        Send-Response $Response 403 '{"error":"Origin rejected"}'
+        return
+    }
     
     if ($method -eq "OPTIONS") {
         Send-Response $Response 200 "OK"
@@ -2582,6 +2586,44 @@ function Handle-ApiRequest {
         return
     }
     
+    if ($path -eq '/api/operations' -and $method -eq 'POST') {
+        if ($Request.Headers['Authorization'] -notmatch '^Bearer [^ ]+$' -or $body.action -isnot [string]) {
+            Send-Response $Response 403 '{"error":"Bearer authentication required"}'
+            return
+        }
+        try {
+            $answer = Invoke-Operations $session $body $clientIP
+            Send-Response $Response 200 (ConvertTo-Json $answer -Depth 8)
+        } catch {
+            $message = $_.Exception.Message
+            if ($message -cnotmatch '^[a-z_]+$') {$message = 'operation_failed'}
+            Send-Response $Response 400 (ConvertTo-Json @{error=$message})
+        }
+        return
+    }
+    if ($path -eq '/api/auth/register' -and ($body.role -isnot [string] -or $body.role -notin 'Admin','Manager','Employee')) {
+        Send-Response $Response 400 '{"error":"Invalid role"}'
+        return
+    }
+    if ($path.StartsWith('/api/inventory') -and $method -in 'POST','PUT') {
+        foreach ($field in 'quantity','min_alert_threshold','price') {
+            $value = $body.$field
+            if ($null -ne $value -and ($value -is [array] -or "$value" -notmatch '^\d{1,9}(\.\d{1,2})?$' -or ($field -ne 'price' -and "$value" -match '\.'))) {
+                Send-Response $Response 400 '{"error":"Invalid stock or price"}'
+                return
+            }
+        }
+    }
+    if ($method -eq 'DELETE' -and $path -match '^/api/(inventory|crm/vendors|crm/customers)/([^/]+)$') {
+        $ref = $Matches[2]
+        $linked = Get-Collection inventory | Where-Object {
+            $_.tenantId -eq $session.tenantId -and (($_.id -eq $ref -and $_.orders) -or $_.vendor_id -eq $ref -or $_.orders.party -contains $ref)
+        }
+        if ($linked) {
+            Send-Response $Response 409 '{"error":"Referenced by inventory or orders"}'
+            return
+        }
+    }
     # Session verification check
     if ($path -eq "/api/auth/session" -and $method -eq "GET") {
         $users = Get-Collection "users"
@@ -2888,7 +2930,7 @@ function Handle-ApiRequest {
             return
         }
         
-        $users = Get-Collection "users"
+        $users = @(Get-Collection "users")
         # Duplicate user checking (skip checking empty/null email parameters to prevent false collisions)
         $exists = $users | Where-Object { 
             $_.username -eq $body.username -or 
@@ -3422,7 +3464,7 @@ function Handle-ApiRequest {
     if ($path -eq "/api/inventory" -and $method -eq "GET") {
         $inv = @(Get-Collection "inventory")
         $myStock = @($inv | Where-Object { $_.tenantId -eq $session.TenantId })
-        Send-Response $Response 200 (ConvertTo-Json @($myStock))
+        Send-Response $Response 200 (ConvertTo-Json @($myStock) -Depth 8)
         return
     }
     
@@ -3539,7 +3581,7 @@ function Handle-ApiRequest {
         $null = Save-Collection "inventory" $inv
         Write-AuditLog -UserId $session.UserId -Username $session.Username -TenantId $session.TenantId -Action "UPDATE_INVENTORY_ITEM" -EntityType "inventory" -EntityId $item.id -Details "Adjusted warehouse item $($item.sku)" -IPAddress $clientIP
         
-        Send-Response $Response 200 (ConvertTo-Json $item)
+        Send-Response $Response 200 (ConvertTo-Json $item -Depth 8)
         return
     }
     
