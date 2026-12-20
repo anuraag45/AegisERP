@@ -9,8 +9,9 @@ COPY install-driver.ps1 ./
 RUN pwsh -NoProfile -File ./install-driver.ps1 && mkdir -p .local-demo/app_data .local-demo/backups && chown -R 10001:10001 .local-demo
 COPY server.ps1 routing.ps1 operations.ps1 database-operations.ps1 001-orders.sql ./
 COPY public/ ./public/
+COPY deployment/start-linux.sh ./
 USER 10001:10001
 ENV AEGIS_BIND_HOST=+ AEGIS_STORAGE_ENGINE=postgres HOME=/tmp
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=15s --start-period=45s --retries=4 CMD ["curl","-fsS","--max-time","12","http://localhost:8080/healthz"]
-ENTRYPOINT ["pwsh","-NoProfile","-File","./server.ps1"]
+ENTRYPOINT ["/bin/bash","./start-linux.sh"]

@@ -10,3 +10,4 @@
 deployment/*
 !deployment/Dockerfile
 !routing.ps1
+!deployment/start-linux.sh

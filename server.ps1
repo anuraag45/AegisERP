@@ -3875,26 +3875,7 @@ function Start-Server {
     # Prepare server database files on launch
     Initialize-Database
     
-    # Handle signals outside the PowerShell runspace and finish active transactions.
-    $shutdown = $null
-    if ($IsLinux) {
-        Add-Type -TypeDefinition @"
-using System;
-using System.Runtime.InteropServices;
-public sealed class ServiceShutdown : IDisposable {
-    public volatile bool Requested;
-    readonly PosixSignalRegistration signal;
-    public ServiceShutdown() {
-        signal = PosixSignalRegistration.Create(PosixSignal.SIGTERM, context => {
-            context.Cancel = true;
-            Requested = true;
-        });
-    }
-    public void Dispose() { signal.Dispose(); }
-}
-"@
-        $shutdown = [ServiceShutdown]::new()
-    }
+    $stopFile = $env:AEGIS_STOP_FILE
     $listener = New-Object System.Net.HttpListener
     $bindHost = if ($null -ne $env:AEGIS_BIND_HOST) { $env:AEGIS_BIND_HOST } else { "localhost" }
     $listener.Prefixes.Add("http://$bindHost`:$PORT/")
@@ -3904,11 +3885,11 @@ public sealed class ServiceShutdown : IDisposable {
         Write-Log "AegisERP Server running smoothly on http://localhost:$PORT/" "SUCCESS"
         Write-Log "Press Ctrl+C to terminate cleanly." "WARNING"
         
-        while ($listener.IsListening -and !($shutdown -and $shutdown.Requested)) {
+        while ($listener.IsListening -and !($stopFile -and [IO.File]::Exists($stopFile))) {
             try {
                 $pending = $listener.GetContextAsync()
                 while (!$pending.Wait(300)) {
-                    if ($shutdown -and $shutdown.Requested) {return}
+                    if ($stopFile -and [IO.File]::Exists($stopFile)) {return}
                 }
                 $context = $pending.GetAwaiter().GetResult()
             }
@@ -3957,7 +3938,6 @@ public sealed class ServiceShutdown : IDisposable {
         if ($null -ne $listener) {
             $listener.Stop()
             $listener.Close()
-            if ($shutdown) {$shutdown.Dispose()}
             Write-Log "AegisERP Server safely closed." "SUCCESS"
         }
     }
