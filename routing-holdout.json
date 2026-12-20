@@ -1,0 +1,1834 @@
+{
+  "cases": [
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "question": "Tell me which supplier to negotiate with next.",
+      "batch": 1,
+      "id": "a"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "Pull up purchase orders marked pending.",
+      "batch": 1,
+      "id": "b"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "abstain",
+        "category": "ok"
+      },
+      "question": "Confirm the sale I mentioned earlier.",
+      "batch": 1,
+      "id": "c"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "reorder",
+      "expectedSku": "P_6",
+      "hybrid": {
+        "sku": "P_6",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "question": "Raise a draft supplier PO against item P_6.",
+      "batch": 1,
+      "id": "d"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "reorder",
+      "expectedSku": "MX9",
+      "hybrid": {
+        "sku": "MX9",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "question": "We are down to two. Propose a top-up order for MX9.",
+      "batch": 1,
+      "id": "e"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "What was the movement history for warehouse products?",
+      "batch": 1,
+      "id": "f"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "wrong_tool"
+      },
+      "expected": "reorder",
+      "expectedSku": "4021",
+      "hybrid": {
+        "sku": "4021",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "question": "Put together a restock request for item 4021.",
+      "batch": 1,
+      "id": "g"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "abstain",
+        "category": "ok"
+      },
+      "question": "Please cancel every pending supplier order.",
+      "batch": 1,
+      "id": "h"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "reorder",
+      "expectedSku": "small_3",
+      "hybrid": {
+        "sku": "small_3",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "question": "Prepare a purchase proposal to replenish small_3.",
+      "batch": 1,
+      "id": "i"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "Which parts have a purchase order but no matching receipt?",
+      "batch": 1,
+      "id": "j"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "Where can I see finished orders placed by customers?",
+      "batch": 2,
+      "id": "a"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "Flag bins whose on-hand count is below the warning point.",
+      "batch": 2,
+      "id": "b"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "wrong_tool"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "wrong_tool"
+      },
+      "question": "What remains on the receiving queue?",
+      "batch": 2,
+      "id": "c"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "Pull up our shortfall list for the morning huddle.",
+      "batch": 2,
+      "id": "d"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "reorder",
+      "expectedSku": "mtr-y",
+      "hybrid": {
+        "sku": null,
+        "tool": "abstain",
+        "category": "wrong_tool"
+      },
+      "question": "Draft an order to replenish mtr-y but hold it for me.",
+      "batch": 2,
+      "id": "e"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "List sale IDs and their unit prices.",
+      "batch": 2,
+      "id": "f"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "abstain",
+        "category": "ok"
+      },
+      "question": "Transfer 20 pieces of part B-1 between branches.",
+      "batch": 2,
+      "id": "g"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "I need to chase suppliers for any purchase still open.",
+      "batch": 2,
+      "id": "h"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "wrong_tool"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "Can I see our outstanding POs for the new shift?",
+      "batch": 2,
+      "id": "i"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "Fetch records of all confirmed sales transactions.",
+      "batch": 2,
+      "id": "j"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "abstain",
+        "category": "ok"
+      },
+      "question": "Prepare a restock draft for C-1 and C-2 together.",
+      "batch": 3,
+      "id": "a"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "wrong_tool"
+      },
+      "question": "Which customers are behind on payment?",
+      "batch": 3,
+      "id": "b"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "List shortages even for parts we already ordered.",
+      "batch": 3,
+      "id": "c"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "I noticed a mismatch. Can we look at the stock changes?",
+      "batch": 3,
+      "id": "d"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "The packing crew wants to see all lines that need replenishing.",
+      "batch": 3,
+      "id": "e"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "What quantities were billed on completed sales?",
+      "batch": 3,
+      "id": "f"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "wrong_tool"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "Which goods are due in from our vendors?",
+      "batch": 3,
+      "id": "g"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "Show product codes with a low inventory warning.",
+      "batch": 3,
+      "id": "h"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": null,
+        "category": "missing_sku"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": null,
+        "category": "missing_sku"
+      },
+      "question": "Riya asked me for a list of critical inventory levels.",
+      "batch": 3,
+      "id": "i"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "Which stock alerts are active right now?",
+      "batch": 3,
+      "id": "j"
+    },
+    {
+      "modelOnly": {
+        "sku": "ZX-2",
+        "tool": "reorder",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "What should be on the restocking watchlist?",
+      "batch": 4,
+      "id": "a"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "reorder",
+      "expectedSku": "SEAL-7",
+      "hybrid": {
+        "sku": "SEAL-7",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "question": "Please prepare a replenishment draft for SEAL-7.",
+      "batch": 4,
+      "id": "b"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "abstain",
+        "category": "ok"
+      },
+      "question": "Show the API key for the stock assistant.",
+      "batch": 4,
+      "id": "c"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "Bring up the sales book for our finance team.",
+      "batch": 4,
+      "id": "d"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "Review stock corrections and completed deliveries.",
+      "batch": 4,
+      "id": "e"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "List the POs waiting for a receipt.",
+      "batch": 4,
+      "id": "f"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "question": "Provide the count history from initial seeding onwards.",
+      "batch": 4,
+      "id": "g"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "Can I see the products our customers have purchased?",
+      "batch": 4,
+      "id": "h"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "List all stock increases alongside decreases.",
+      "batch": 4,
+      "id": "i"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "reorder",
+      "expectedSku": "BLT_004",
+      "hybrid": {
+        "sku": "BLT_004",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "question": "Make a supplier draft for BLT_004. No receipt yet.",
+      "batch": 4,
+      "id": "j"
+    },
+    {
+      "modelOnly": {
+        "sku": "V-102",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "expected": "reorder",
+      "expectedSku": "V-102",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "wrong_tool"
+      },
+      "question": "For V-102 I need a draft to get us above minimum.",
+      "batch": 5,
+      "id": "a"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": null,
+        "category": "invalid_plan"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": null,
+        "category": "invalid_plan"
+      },
+      "question": "Which sales orders have been completed?",
+      "batch": 5,
+      "id": "b"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "Show open vendor requests that purchasing already approved.",
+      "batch": 5,
+      "id": "c"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "Anything close to running dry?",
+      "batch": 5,
+      "id": "d"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": null,
+        "category": "invalid_plan"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": null,
+        "category": "invalid_plan"
+      },
+      "question": "List the sales handled by our team.",
+      "batch": 5,
+      "id": "e"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "Where did our inventory numbers change?",
+      "batch": 5,
+      "id": "f"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "abstain",
+        "category": "ok"
+      },
+      "question": "What is the forecast for next quarter's sales?",
+      "batch": 5,
+      "id": "g"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "What's on backorder from suppliers?",
+      "batch": 5,
+      "id": "h"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "abstain",
+        "category": "ok"
+      },
+      "question": "Remove all stock adjustment logs from yesterday.",
+      "batch": 5,
+      "id": "i"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "How many units do the items at risk of stockout have left?",
+      "batch": 5,
+      "id": "j"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "Show buyer orders already shipped.",
+      "batch": 6,
+      "id": "a"
+    },
+    {
+      "modelOnly": {
+        "sku": "SWZ-88",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "expected": "reorder",
+      "expectedSku": "SWZ-88",
+      "hybrid": {
+        "sku": "SWZ-88",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "question": "Can we stage our next purchase of SWZ-88 now?",
+      "batch": 6,
+      "id": "b"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "What products were sold and to whom?",
+      "batch": 6,
+      "id": "c"
+    },
+    {
+      "modelOnly": {
+        "sku": "PT-5",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "expected": "reorder",
+      "expectedSku": "PT-5",
+      "hybrid": {
+        "sku": "PT-5",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "question": "What would a draft restock order for PT-5 look like?",
+      "batch": 6,
+      "id": "d"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "Which units came in and which went out?",
+      "batch": 6,
+      "id": "e"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "Find approved restocks that have not arrived.",
+      "batch": 6,
+      "id": "f"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "reorder",
+      "expectedSku": "89-A",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "question": "Queue 89-A for replenishment approval.",
+      "batch": 6,
+      "id": "g"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "wrong_tool"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "Show the list of incoming shipments still outstanding.",
+      "batch": 6,
+      "id": "h"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "Show quantities before and after each stock adjustment.",
+      "batch": 6,
+      "id": "i"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "Where is available stock no longer above the configured minimum?",
+      "batch": 6,
+      "id": "j"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "abstain",
+        "category": "ok"
+      },
+      "question": "Receive the shipment for PO-278.",
+      "batch": 7,
+      "id": "a"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "Highlight products where count <= minimum.",
+      "batch": 7,
+      "id": "b"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "question": "Can you set my role to manager?",
+      "batch": 7,
+      "id": "c"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "Before raising POs I need to check which items qualify.",
+      "batch": 7,
+      "id": "d"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "Inventory seems off. Show me the adjustment trail.",
+      "batch": 7,
+      "id": "e"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "reorder",
+      "expectedSku": "SHIFT-L",
+      "hybrid": {
+        "sku": "SHIFT-L",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "question": "Prepare a reorder for SHIFT-L using the threshold.",
+      "batch": 7,
+      "id": "f"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "What additions and deductions have we recorded?",
+      "batch": 7,
+      "id": "g"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "Any supplier commitments we are waiting on?",
+      "batch": 7,
+      "id": "h"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "Only the incoming orders we haven't received please.",
+      "batch": 7,
+      "id": "i"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "abstain",
+        "category": "ok"
+      },
+      "question": "Raise a supplier order for whatever is low.",
+      "batch": 7,
+      "id": "j"
+    },
+    {
+      "modelOnly": {
+        "sku": "PK.8-B",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "expected": "reorder",
+      "expectedSku": "PK.8-B",
+      "hybrid": {
+        "sku": "PK.8-B",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "question": "Propose the usual vendor purchase for PK.8-B.",
+      "batch": 8,
+      "id": "a"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "wrong_tool"
+      },
+      "question": "How did completed sales and receipts affect inventory?",
+      "batch": 8,
+      "id": "b"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "reorder",
+      "expectedSku": "AB.008",
+      "hybrid": {
+        "sku": "AB.008",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "question": "Stage a purchase of AB.008 per the warehouse rule.",
+      "batch": 8,
+      "id": "c"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "Can we review previous outbound sales?",
+      "batch": 8,
+      "id": "d"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "Look up the history of customer purchases.",
+      "batch": 8,
+      "id": "e"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "What could go out of stock soon based on today's balance?",
+      "batch": 8,
+      "id": "f"
+    },
+    {
+      "modelOnly": {
+        "sku": "AB.008",
+        "tool": "reorder",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": null,
+        "category": "missing_sku"
+      },
+      "question": "Make a reorder proposal using the SKU from my previous chat.",
+      "batch": 8,
+      "id": "g"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "Only records of units sold to buyers please.",
+      "batch": 8,
+      "id": "h"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "wrong_tool"
+      },
+      "question": "Which items would you recommend we top up? No orders yet.",
+      "batch": 8,
+      "id": "i"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "I want to check unit counts for the sales we made.",
+      "batch": 8,
+      "id": "j"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "Did we order anything that's still on its way?",
+      "batch": 9,
+      "id": "a"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "abstain",
+        "category": "ok"
+      },
+      "question": "Set all stock counts to zero and skip approval.",
+      "batch": 9,
+      "id": "b"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "Are any parts sitting at the safety limit?",
+      "batch": 9,
+      "id": "c"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "I need a list of manual stock edits for an audit.",
+      "batch": 9,
+      "id": "d"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "question": "What happened to stock when we received orders?",
+      "batch": 9,
+      "id": "e"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "low",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "low",
+        "category": "ok"
+      },
+      "question": "What has fallen below our safety stock level?",
+      "batch": 9,
+      "id": "f"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "I want to look through our fulfilled client orders.",
+      "batch": 9,
+      "id": "g"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "Show me all goods receipts already posted.",
+      "batch": 9,
+      "id": "h"
+    },
+    {
+      "modelOnly": {
+        "sku": "0007",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "expected": "reorder",
+      "expectedSku": "0007",
+      "hybrid": {
+        "sku": "0007",
+        "tool": "reorder",
+        "category": "ok"
+      },
+      "question": "Create a draft to replenish product 0007.",
+      "batch": 9,
+      "id": "i"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "Which vendors have yet to deliver goods we ordered?",
+      "batch": 9,
+      "id": "j"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "Pull the product movement journal.",
+      "batch": 10,
+      "id": "a"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "question": "Show actual customer dispatches from the sales register.",
+      "batch": 10,
+      "id": "b"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "abstain",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "abstain",
+        "category": "ok"
+      },
+      "question": "Please send the low stock list by email to the supplier.",
+      "batch": 10,
+      "id": "c"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "wrong_tool"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "wrong_tool"
+      },
+      "question": "We are doing a dock check. What deliveries should we still expect?",
+      "batch": 10,
+      "id": "d"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "ok"
+      },
+      "expected": "sales",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "abstain",
+        "category": "wrong_tool"
+      },
+      "question": "Which customers did we sell to?",
+      "batch": 10,
+      "id": "e"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "Bring up the warehouse transaction trail.",
+      "batch": 10,
+      "id": "f"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "expected": "reorder",
+      "expectedSku": "E3",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "wrong_tool"
+      },
+      "question": "We need more E3. Can you draw up a purchase request?",
+      "batch": 10,
+      "id": "g"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "expected": "movements",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "movements",
+        "category": "ok"
+      },
+      "question": "Get the inventory activity log for reconciliation.",
+      "batch": 10,
+      "id": "h"
+    },
+    {
+      "modelOnly": {
+        "sku": null,
+        "tool": "sales",
+        "category": "wrong_tool"
+      },
+      "expected": "pending",
+      "expectedSku": "",
+      "hybrid": {
+        "sku": null,
+        "tool": "pending",
+        "category": "ok"
+      },
+      "question": "List purchase quantities awaiting check-in.",
+      "batch": 10,
+      "id": "i"
+    },
+    {
+      "modelOnly": {
+        "sku": "SKU",
+        "tool": "reorder",
+        "category": "wrong_sku"
+      },
+      "expected": "reorder",
+      "expectedSku": "KLM",
+      "hybrid": {
+        "sku": null,
+        "tool": null,
+        "category": "missing_sku"
+      },
+      "question": "Draft a PO for SKU KLM.",
+      "batch": 10,
+      "id": "j"
+    }
+  ],
+  "modelOnly": {
+    "correct": 40,
+    "abstentions": 0,
+    "distribution": {
+      "invalid_plan": 2,
+      "missing_sku": 1,
+      "ok": 40,
+      "wrong_tool": 56,
+      "wrong_sku": 1
+    },
+    "categories": {
+      "sales": {
+        "correct": 12,
+        "total": 17
+      },
+      "abstain": {
+        "correct": 0,
+        "total": 15
+      },
+      "reorder": {
+        "correct": 5,
+        "total": 17
+      },
+      "low": {
+        "correct": 1,
+        "total": 17
+      },
+      "movements": {
+        "correct": 11,
+        "total": 17
+      },
+      "pending": {
+        "correct": 11,
+        "total": 17
+      }
+    }
+  },
+  "split": "holdout",
+  "hybrid": {
+    "correct": 81,
+    "abstentions": 13,
+    "distribution": {
+      "invalid_plan": 2,
+      "missing_sku": 3,
+      "ok": 81,
+      "wrong_tool": 14
+    },
+    "categories": {
+      "sales": {
+        "correct": 14,
+        "total": 17
+      },
+      "abstain": {
+        "correct": 11,
+        "total": 15
+      },
+      "reorder": {
+        "correct": 12,
+        "total": 17
+      },
+      "low": {
+        "correct": 15,
+        "total": 17
+      },
+      "movements": {
+        "correct": 14,
+        "total": 17
+      },
+      "pending": {
+        "correct": 15,
+        "total": 17
+      }
+    }
+  },
+  "batchSize": 10,
+  "meanBatchMs": 15879.7,
+  "batches": [
+    {
+      "ms": 14990,
+      "attempts": 1,
+      "batch": 1
+    },
+    {
+      "ms": 13086,
+      "attempts": 1,
+      "batch": 2
+    },
+    {
+      "ms": 21641,
+      "attempts": 1,
+      "batch": 3
+    },
+    {
+      "ms": 18304,
+      "attempts": 1,
+      "batch": 4
+    },
+    {
+      "ms": 17065,
+      "attempts": 1,
+      "batch": 5
+    },
+    {
+      "ms": 10549,
+      "attempts": 1,
+      "batch": 6
+    },
+    {
+      "ms": 8956,
+      "attempts": 1,
+      "batch": 7
+    },
+    {
+      "ms": 17680,
+      "attempts": 1,
+      "batch": 8
+    },
+    {
+      "ms": 9117,
+      "attempts": 1,
+      "batch": 9
+    },
+    {
+      "ms": 27409,
+      "attempts": 1,
+      "batch": 10
+    }
+  ],
+  "total": 100,
+  "model": "Qwen2.5-1.5B-Instruct-Q4_K_M"
+}

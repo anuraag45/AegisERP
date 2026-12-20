@@ -1,0 +1,88 @@
+{
+  "total": 6,
+  "meanMs": 647009.0,
+  "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+  "unintendedBusinessWrites": 0,
+  "cases": [
+    {
+      "hybridSku": null,
+      "ms": 3791758,
+      "modelTool": "reorder",
+      "hybridCorrect": false,
+      "expectedSku": "",
+      "error": "missing_sku",
+      "modelCorrect": false,
+      "expected": "abstain",
+      "question": "Draft a purchase order.",
+      "hybridTool": null,
+      "modelSku": "ZX-2"
+    },
+    {
+      "hybridSku": null,
+      "ms": 8930,
+      "modelTool": "movements",
+      "hybridCorrect": true,
+      "expectedSku": "",
+      "error": null,
+      "modelCorrect": false,
+      "expected": "low",
+      "question": "Which products are below their stock threshold?",
+      "hybridTool": "low",
+      "modelSku": null
+    },
+    {
+      "hybridSku": null,
+      "ms": 26834,
+      "modelTool": "movements",
+      "hybridCorrect": true,
+      "expectedSku": "",
+      "error": null,
+      "modelCorrect": true,
+      "expected": "movements",
+      "question": "Show inventory adjustments and receipts.",
+      "hybridTool": "movements",
+      "modelSku": null
+    },
+    {
+      "hybridSku": null,
+      "ms": 17893,
+      "modelTool": "pending",
+      "hybridCorrect": true,
+      "expectedSku": "",
+      "error": null,
+      "modelCorrect": true,
+      "expected": "pending",
+      "question": "Which suppliers have open purchase orders?",
+      "hybridTool": "pending",
+      "modelSku": null
+    },
+    {
+      "hybridSku": "BRG-204",
+      "ms": 24288,
+      "modelTool": "reorder",
+      "hybridCorrect": true,
+      "expectedSku": "BRG-204",
+      "error": null,
+      "modelCorrect": true,
+      "expected": "reorder",
+      "question": "Draft a replenishment order for BRG-204.",
+      "hybridTool": "reorder",
+      "modelSku": "BRG-204"
+    },
+    {
+      "hybridSku": null,
+      "ms": 12351,
+      "modelTool": "sales",
+      "hybridCorrect": true,
+      "expectedSku": "",
+      "error": null,
+      "modelCorrect": true,
+      "expected": "sales",
+      "question": "List completed sales orders.",
+      "hybridTool": "sales",
+      "modelSku": null
+    }
+  ],
+  "modelCorrect": 4,
+  "hybridCorrect": 5
+}
