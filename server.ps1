@@ -1670,7 +1670,7 @@ function Write-AuditLog {
         }
         
         $id = [Guid]::NewGuid().ToString()
-        $timestamp = (Get-Date).ToString("yyyy-MM-ddTHH:mm:ssZ")
+        $timestamp = [datetime]::UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ")
         
         # Calculate SHA256 of: id + timestamp + userId + username + tenantId + action + entityType + entityId + details + ipAddress + previousHash
         $payloadStr = "$id|$timestamp|$UserId|$Username|$TenantId|$Action|$EntityType|$EntityId|$Details|$IPAddress|$prevHash"
