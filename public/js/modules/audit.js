@@ -3,7 +3,7 @@
 // Upgrades: Saved Filters and Client-Side Pagination for large audit trails.
 import { apiCall, showToast } from '../app.js';
 
-function esc(s) { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; }
+function esc(s) { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML.replaceAll(String.fromCharCode(34),'&quot;'); }
 
 let localLogs = [];
 let appliedFilters = {
@@ -21,12 +21,12 @@ export async function render(container) {
   container.innerHTML = `
     <div class="page-header">
       <div class="page-header-text">
-        <h1>System Security & Audit Trail</h1>
-        <p class="muted">Tamper-resistant cryptographic database audit logs detailing operator identities, IP addresses, and mutation details.</p>
+        <h1>Audit history</h1>
+        <p class="muted">Review who changed records and verify the audit chain.</p>
       </div>
       <div class="page-header-actions">
         <button id="btn-verify-chain" class="btn btn-outline" style="border-color:hsl(var(--color-primary-400)); color:hsl(var(--color-primary-400));">
-          🛡️ Verify Chain Integrity
+          Verify audit chain
         </button>
         <button id="btn-export-audit" class="btn btn-outline">
           Export Logs
@@ -48,6 +48,7 @@ export async function render(container) {
           <option value="CREATE">CREATE</option>
           <option value="UPDATE">UPDATE</option>
           <option value="DELETE">DELETE</option>
+          <option value="OPS_">Orders and reports</option>
           <option value="LOGIN">LOGIN/LOGOUT</option>
         </select>
         <select id="audit-filter-entity" class="form-control" style="min-width:140px;">
@@ -70,7 +71,7 @@ export async function render(container) {
     <!-- Audit Logs flushing container -->
     <div class="card card--flush">
       <div class="card-header">
-        <h3>Security Log Ledger</h3>
+        <h3>Recorded actions</h3>
         <span class="badge badge-neutral" id="audit-count-badge">0 entries</span>
       </div>
       <div class="table-container">
@@ -79,11 +80,11 @@ export async function render(container) {
             <tr>
               <th>Timestamp</th>
               <th>Operator</th>
-              <th>Action Scope</th>
-              <th>Ref Category</th>
-              <th>Ref Entity ID</th>
-              <th>IP Host</th>
-              <th>Audit Log Details</th>
+              <th>Action</th>
+              <th>Category</th>
+              <th>Record</th>
+              <th>IP address</th>
+              <th>Details</th>
             </tr>
           </thead>
           <tbody id="audit-table-body">
@@ -123,6 +124,8 @@ export async function init() {
   appliedFilters = { search: '', action: 'all', user: 'all', entity: 'all' };
   currentPage = 1;
 
+  localLogs=[]
+  pageSize=20
   await fetchAuditTrail();
 
   // Filters binding
@@ -191,7 +194,8 @@ export async function init() {
   };
 
   // Global search binder
-  window.addEventListener('aegis-search', (e) => {
+  if (onSearch) window.removeEventListener('aegis-search',onSearch)
+  onSearch = (e) => {
     const input = document.getElementById('audit-filter-search');
     if (input) {
       input.value = e.detail;
@@ -199,7 +203,81 @@ export async function init() {
       currentPage = 1;
       applyFilters();
     }
-  });
+  }
+  window.addEventListener('aegis-search',onSearch)
+}
+
+let onSearch
+function applyFilters(){
+  const records=getFilteredLogs()
+  const start=(currentPage-1)*pageSize
+  const body=document.getElementById('audit-table-body')
+  if(!body)return
+  renderFilterChips()
+  body.replaceChildren()
+  for(const log of records.slice(start,start+pageSize)){
+    const row=body.insertRow()
+    const values=[new Date(log.timestamp).toLocaleString('en-GB'),log.username,log.action,log.entityType,log.entityId,log.ipAddress,log.details]
+    const headers=['Timestamp','Operator','Action','Category','Record','IP address','Details']
+    values.forEach((value,index)=>{
+      const cell=row.insertCell()
+      cell.dataset.label=headers[index]
+      if(index===2){
+        const badge=document.createElement('span')
+        badge.className='badge '+actionBadge(log.action)
+        badge.textContent=String(value).replaceAll('_',' ').toLowerCase()
+        cell.append(badge)
+      }else cell.textContent=value||'—'
+    })
+  }
+  if(!records.length){
+    const cell=body.insertRow().insertCell()
+    cell.colSpan=7
+    cell.textContent='No audit records match your filters.'
+  }
+  document.getElementById('audit-count-badge').textContent=records.length+(records.length===1?' entry':' entries')
+  document.getElementById('audit-page-start').textContent=records.length?start+1:0
+  document.getElementById('audit-page-end').textContent=Math.min(start+pageSize,records.length)
+  document.getElementById('audit-page-total').textContent=records.length
+  document.getElementById('btn-audit-prev').disabled=currentPage<=1
+  document.getElementById('btn-audit-next').disabled=start+pageSize>=records.length
+}
+function filterKey(){
+  return JSON.stringify(['auditFilters',document.getElementById('tenant-selector').value,document.getElementById('user-display-name').textContent])
+}
+function savedFilters(){
+  try {return new Map(JSON.parse(sessionStorage.getItem(filterKey())||'[]'))}catch{return new Map()}
+}
+function renderSavedFiltersSelect(){
+  const select=document.getElementById('audit-saved-filters')
+  select.replaceChildren(new Option('Saved filters','default'))
+  for(const name of savedFilters().keys()) select.add(new Option(name,name))
+}
+function saveCurrentFilter(){
+  const name=prompt('Save these filters for this tab as')?.trim()
+  if(!name||name==='default')return
+  const saved=savedFilters()
+  if(saved.has(name)&&!confirm('Replace this saved filter?'))return
+  saved.set(name,appliedFilters)
+  sessionStorage.setItem(filterKey(),JSON.stringify([...saved]))
+  renderSavedFiltersSelect()
+  document.getElementById('audit-saved-filters').value=name
+}
+function deleteSelectedFilter(){
+  const name=document.getElementById('audit-saved-filters').value
+  if(name==='default'||!confirm('Remove this saved filter?'))return
+  const saved=savedFilters()
+  saved.delete(name)
+  sessionStorage.setItem(filterKey(),JSON.stringify([...saved]))
+  renderSavedFiltersSelect()
+}
+function applySavedFilter(name){
+  const filter=savedFilters().get(name)
+  if(!filter)return
+  appliedFilters=filter
+  for(const key of ['user','action','entity','search'])document.getElementById('audit-filter-'+key).value=filter[key]
+  currentPage=1
+  applyFilters()
 }
 
 async function fetchAuditTrail() {
@@ -212,7 +290,8 @@ async function fetchAuditTrail() {
     populateFilterDropdowns();
     applyFilters();
   } catch (err) {
-    console.error("Failed to load audit trail:", err);
+    const cell=document.querySelector('#audit-table-body td')
+    if(cell)cell.textContent='Audit history unavailable. Check permissions or try again.'
   }
 }
 
@@ -340,12 +419,12 @@ async function runCryptographicVerification() {
   const title = document.getElementById('drawer-title');
   const body = document.getElementById('drawer-body');
 
-  title.textContent = "Cryptographic Blockchain Ledger Audit";
+  title.textContent = "Audit chain verification";
   body.innerHTML = `
     <div style="text-align:center; padding:var(--space-8) 0;">
       <div style="font-size:var(--text-3xl); margin-bottom:var(--space-4);">🔒</div>
       <h4>Requesting Security Verification...</h4>
-      <p class="muted" style="margin-top:var(--space-2); max-width:280px; margin-left:auto; margin-right:auto;">Hashing chronological record blocks and verifying cryptographic signature linkages...</p>
+      <p class="muted" style="margin-top:var(--space-2); max-width:280px; margin-left:auto; margin-right:auto;">Checking record hashes and their links in chronological order…</p>
       <div class="skeleton-shimmer" style="height:8px; width:80%; margin:24px auto 0; border-radius:var(--radius-full);"></div>
     </div>
   `;
@@ -360,7 +439,7 @@ async function runCryptographicVerification() {
           <div style="font-size:24px; color:hsl(var(--color-success-500)); line-height:1;">✓</div>
           <div>
             <h4 style="color:hsl(var(--color-success-500)); margin-bottom:var(--space-1);">Verification Passed Successfully</h4>
-            <p class="muted" style="font-size:var(--text-sm);">All ledger entry hashes align perfectly with their ancestor block nodes. The audit trail is secure and un-mutated.</p>
+            <p class="muted" style="font-size:var(--text-sm);">No mismatches found in the stored audit chain.</p>
           </div>
         </div>
 
@@ -400,8 +479,8 @@ async function runCryptographicVerification() {
         <div style="background:hsla(var(--color-danger-500), 0.08); border:1px solid hsla(var(--color-danger-500), 0.3); border-radius:var(--radius-lg); padding:var(--space-4); margin-bottom:var(--space-6); display:flex; align-items:flex-start; gap:var(--space-4);">
           <div style="font-size:24px; color:hsl(var(--color-danger-500)); line-height:1;">⚠️</div>
           <div>
-            <h4 style="color:hsl(var(--color-danger-500)); margin-bottom:var(--space-1);">Chain Mutation Integrity Fail</h4>
-            <p class="muted" style="font-size:var(--text-sm);">Warning: A discrepancy has been detected in the chronological signature path. Certain ledger entries do not hash to their stored value, indicating an unauthorized direct database file mutation!</p>
+            <h4 style="color:hsl(var(--color-danger-500)); margin-bottom:var(--space-1);">Audit chain mismatch</h4>
+            <p class="muted" style="font-size:var(--text-sm);">At least one stored record or link differs from the computed hash. Review the records below.</p>
           </div>
         </div>
 
@@ -454,15 +533,15 @@ async function runCryptographicVerification() {
 }
 
 function csvQuote(val) {
-  const s = String(val ?? '');
+  const s = String(val ?? '').replace(/^([=+@\-\t\r])/, "'$1");
   return '"' + s.replace(/"/g, '""') + '"';
 }
 
 function exportAuditLogsCSV() {
   if (localLogs.length === 0) return;
   
-  const headers = ["Timestamp", "Operator", "Action Scope", "Ref Category", "Ref Entity ID", "IP Host", "Log Details"];
-  const rows = localLogs.map(item => [
+  const headers = ["Timestamp", "Operator", "Action", "Category", "Record", "IP address", "Log Details"];
+  const rows = getFilteredLogs().map(item => [
     csvQuote(item.timestamp),
     csvQuote(item.username),
     csvQuote(item.action),
@@ -475,7 +554,7 @@ function exportAuditLogsCSV() {
   const csvContent = "data:text/csv;charset=utf-8," 
     + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
     
-  const encodedUri = encodeURI(csvContent);
+  const encodedUri = csvContent.replace(/,(.*)$/s, (_,csv)=>','+encodeURIComponent(csv));
   const link = document.createElement("a");
   link.setAttribute("href", encodedUri);
   link.setAttribute("download", `security_audit_logs_${new Date().toISOString().substring(0, 10)}.csv`);

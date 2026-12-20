@@ -6,6 +6,7 @@
   <meta name="description" content="AegisERP - Secure Enterprise Resource Planning Platform. Real-time operations, compliance-grade audit trail.">
   <title>AegisERP | Enterprise Operations</title>
   <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/operations.css">
 </head>
 <body>
 
@@ -112,6 +113,7 @@
   <div id="app-root" class="app-container" style="display:none;">
 
     <!-- ── Sidebar ─────────────────────────────────────────── -->
+    <button id="nav-dismiss" aria-label="Close navigation" hidden></button>
     <aside id="app-sidebar" class="sidebar" aria-label="Application sidebar">
       <div class="sidebar-inner">
 
@@ -134,7 +136,7 @@
                 <span>Dashboard</span>
               </a>
             </li>
-            <li class="nav-item" data-view="operations"><a href="#/operations"><svg aria-hidden="true"><use href="#icon-inventory"></use></svg><span>Orders &amp; operations</span></a></li>
+            <li class="nav-item" data-view="operations"><a href="#/operations" title="Orders and operations"><svg aria-hidden="true"><use href="#icon-finance"></use></svg><span>Orders &amp; operations</span></a></li>
             <li class="nav-item" data-view="inventory">
               <a href="#/inventory" title="Inventory">
                 <svg aria-hidden="true"><use href="#icon-inventory"></use></svg>
@@ -231,26 +233,20 @@
 
       <!-- Topbar -->
       <header class="topbar" role="banner">
+        <button id="nav-toggle" class="btn btn-outline" aria-controls="app-sidebar" aria-expanded="false">Menu</button>
         <div class="header-search">
           <svg style="width:15px;height:15px;" aria-hidden="true">
             <use href="#icon-search"></use>
           </svg>
           <input type="search" id="global-search"
-                 placeholder="Search records, SKUs, employees..."
+                 placeholder="Filter records…"
                  aria-label="Global search" autocomplete="off" />
         </div>
 
         <div class="header-actions">
           <div id="connection-status-badge" class="badge badge-success" role="status" aria-live="polite">Online</div>
 
-          <button class="topbar-icon-btn" aria-label="Notifications">
-            <svg style="width:18px;height:18px;" aria-hidden="true">
-              <use href="#icon-bell"></use>
-            </svg>
-            <span class="notification-badge" aria-hidden="true"></span>
-          </button>
-
-          <div class="user-profile-menu" role="button" tabindex="0" aria-label="User menu">
+          <div class="user-profile-menu">
             <div id="user-avatar-initial-topbar" class="user-avatar" aria-hidden="true">A</div>
             <div class="user-details">
               <span id="user-display-name-topbar" class="name">Administrator</span>

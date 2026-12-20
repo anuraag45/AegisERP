@@ -1284,6 +1284,14 @@ VALUES (@token, @userId, @username, @role, @tenantId, @issuedAt, @lastActivity, 
 $global:StorageEngine = if ($null -ne $env:AEGIS_STORAGE_ENGINE) { $env:AEGIS_STORAGE_ENGINE.ToLower() } else { "postgres" }
 
 if ($global:StorageEngine -notin 'json','postgres') {throw 'Invalid storage engine'}
+if ($env:AEGIS_PUBLIC_ORIGIN) {
+    $external = [uri]$env:AEGIS_PUBLIC_ORIGIN
+    if (!$external.IsAbsoluteUri -or $external.UserInfo -or
+        $external.GetLeftPart([UriPartial]::Authority) -ne $env:AEGIS_PUBLIC_ORIGIN -or
+        ($external.Scheme -ne 'https' -and !($external.IsLoopback -and $external.Scheme -eq 'http'))) {
+        throw 'Use a single HTTPS or loopback origin without path or credentials'
+    }
+}
 if ($PORT -lt 1 -or $PORT -gt 65535) {throw 'Invalid port'}
 if ($env:AEGIS_AI_URL) {
     $endpoint=[uri]$env:AEGIS_AI_URL
@@ -2116,7 +2124,7 @@ function Handle-StaticFile {
     $resolvedFile = [System.IO.Path]::GetFullPath($filePath)
     $resolvedPublic = [System.IO.Path]::GetFullPath($PUBLIC_DIR)
     
-    if (-not $resolvedFile.StartsWith($resolvedPublic)) {
+    if ($resolvedFile -cne $resolvedPublic -and !$resolvedFile.StartsWith($resolvedPublic + [IO.Path]::DirectorySeparatorChar, [StringComparison]::Ordinal)) {
         Write-Log "Path traversal attempt detected: $rawPath" "SECURITY"
         Send-Response $Response 403 "Forbidden - Path boundary exceeded" "text/plain"
         return
@@ -2230,7 +2238,8 @@ function Handle-ApiRequest {
     }
     
     # The SPA is served from this listener. Reject cross-origin browser writes.
-    if ($Request.Headers['Origin'] -and $Request.Headers['Origin'] -ne $Request.Url.GetLeftPart([UriPartial]::Authority)) {
+    $allowedOrigin = if ($env:AEGIS_PUBLIC_ORIGIN) { $env:AEGIS_PUBLIC_ORIGIN } else { $Request.Url.GetLeftPart([UriPartial]::Authority) }
+    if ($Request.Headers['Origin'] -and $Request.Headers['Origin'] -ne $allowedOrigin) {
         Send-Response $Response 403 '{"error":"Origin rejected"}'
         return
     }
@@ -3866,6 +3875,26 @@ function Start-Server {
     # Prepare server database files on launch
     Initialize-Database
     
+    # Handle signals outside the PowerShell runspace and finish active transactions.
+    $shutdown = $null
+    if ($IsLinux) {
+        Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public sealed class ServiceShutdown : IDisposable {
+    public volatile bool Requested;
+    readonly PosixSignalRegistration signal;
+    public ServiceShutdown() {
+        signal = PosixSignalRegistration.Create(PosixSignal.SIGTERM, context => {
+            context.Cancel = true;
+            Requested = true;
+        });
+    }
+    public void Dispose() { signal.Dispose(); }
+}
+"@
+        $shutdown = [ServiceShutdown]::new()
+    }
     $listener = New-Object System.Net.HttpListener
     $bindHost = if ($null -ne $env:AEGIS_BIND_HOST) { $env:AEGIS_BIND_HOST } else { "localhost" }
     $listener.Prefixes.Add("http://$bindHost`:$PORT/")
@@ -3875,9 +3904,13 @@ function Start-Server {
         Write-Log "AegisERP Server running smoothly on http://localhost:$PORT/" "SUCCESS"
         Write-Log "Press Ctrl+C to terminate cleanly." "WARNING"
         
-        while ($listener.IsListening) {
+        while ($listener.IsListening -and !($shutdown -and $shutdown.Requested)) {
             try {
-                $context = $listener.GetContext()
+                $pending = $listener.GetContextAsync()
+                while (!$pending.Wait(300)) {
+                    if ($shutdown -and $shutdown.Requested) {return}
+                }
+                $context = $pending.GetAwaiter().GetResult()
             }
             catch {
                 Write-Log "Listener context error (server shutting down?): $_" "WARNING"
@@ -3924,6 +3957,7 @@ function Start-Server {
         if ($null -ne $listener) {
             $listener.Stop()
             $listener.Close()
+            if ($shutdown) {$shutdown.Dispose()}
             Write-Log "AegisERP Server safely closed." "SUCCESS"
         }
     }

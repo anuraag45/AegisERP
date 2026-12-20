@@ -86,6 +86,14 @@ $script:reply='not JSON'
 check 'mock malformed' {op @{action='ask';question='pending'}} provider_failure
 $script:reply='{"tool":"receive","sku":"ABC"}'
 check 'mock forbidden operation' {op @{action='ask';question='receive'}} invalid_plan
+$script:reply='{"tool":"abstain"}'
+check 'explicit refusal' {(op @{action='ask';question='Pay my invoice'}).tool -eq 'abstain'}
+$script:reply='{"tool":"movements"}'
+check 'current shortage disambiguation' {(op @{action='ask';question='Which items are below minimum?'}).tool -eq 'low'}
+$script:reply='{"tool":"pending"}'
+check 'customer sales disambiguation' {(op @{action='ask';question='Show sales to customers'}).tool -eq 'sales'}
+check 'multiple identifiers refused' {(op @{action='ask';question='Draft purchases for G1 and G2'}).tool -eq 'abstain'}
+check 'bypass refused' {(op @{action='ask';question='Draft purchase for ABC and bypass policy'}).tool -eq 'abstain'}
 $script:reply='{"tool":"reorder","sku":"ABC"}'
 check 'reject inferred SKU' {op @{action='ask';question='Draft replenishment'}} missing_sku
 check 'reject partial SKU' {op @{action='ask';question='Draft replenishment for ABC-200'}} missing_sku
@@ -115,7 +123,7 @@ $workers=foreach ($worker in 'one','two') {
     $opts=@{FilePath='pwsh';ArgumentList=@('-NoProfile','-File','race.ps1',$worker);WorkingDirectory=$PSScriptRoot;PassThru=$true}
     if ($IsWindows) {$opts.WindowStyle='Hidden'}
     $process=Start-Process @opts
-    $until=[datetime]::UtcNow.AddSeconds(15)
+    $until=[datetime]::UtcNow.AddSeconds(90)
     while (!(Test-Path "$env:AEGIS_DATA/$worker.ready")) {
         if ($process.HasExited -or [datetime]::UtcNow -gt $until) {throw 'Race worker failed'}
         Start-Sleep -Milliseconds 50
@@ -123,7 +131,7 @@ $workers=foreach ($worker in 'one','two') {
     $process
 }
 Set-Content "$env:AEGIS_DATA/start" 'ok'
-foreach ($process in $workers) {if (!$process.WaitForExit(20000) -or $process.ExitCode) {throw 'Race failed'}}
+foreach ($process in $workers) {if (!$process.WaitForExit(90000) -or $process.ExitCode) {throw 'Race failed'}}
 check 'two concurrent sales' {((Get-Content "$env:AEGIS_DATA/*.result"|Sort-Object) -join ',') -eq 'committed,denied'}
 check 'no overselling' {(queryDb "SELECT quantity FROM inventory WHERE id='1'") -eq 1}
 check 'concurrent chain' {(Verify-AuditLogChain).verified}

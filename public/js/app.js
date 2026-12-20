@@ -324,11 +324,14 @@ async function router() {
   
   store.setState({ activeView: view });
   
+  document.getElementById('global-search').value=''
   // Highlight correct navigation sidebar item
   document.querySelectorAll('.nav-item').forEach(item => {
     if (item.dataset.view === view) {
+      item.querySelector('a').setAttribute('aria-current','page');
       item.classList.add('active');
     } else {
+      item.querySelector('a').removeAttribute('aria-current');
       item.classList.remove('active');
     }
   });
@@ -706,3 +709,20 @@ checkAuthDisplay();
 if (store.state.token) {
   router();
 }
+
+const navToggle=document.getElementById('nav-toggle')
+const sidebar=document.getElementById('app-sidebar')
+const dismiss=document.getElementById('nav-dismiss')
+function drawer(open) {
+  sidebar.classList.toggle('mobile-open',open)
+  navToggle.setAttribute('aria-expanded',String(open))
+  dismiss.hidden=!open
+  document.querySelector('.main-wrapper').inert=open
+  if(open)sidebar.querySelector('.nav-item.active a')?.focus()
+  else navToggle.focus()
+}
+navToggle.onclick=()=>drawer(true)
+dismiss.onclick=()=>drawer(false)
+sidebar.addEventListener('click',e=>{if(e.target.closest('a')&&!dismiss.hidden)drawer(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dismiss.hidden)drawer(false)})
+matchMedia('(max-width:768px)').addEventListener('change',()=>{if(!dismiss.hidden)drawer(false)})

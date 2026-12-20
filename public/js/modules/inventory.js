@@ -1,4 +1,4 @@
-// AegisERP Warehouse & Stock Inventory Module v3
+// AegisERP Inventory Module v3
 // Upgrades: Bulk price adjustment calculations, client pagination controls, Saved Filters combinations.
 import { apiCall, showToast } from '../app.js';
 
@@ -19,8 +19,8 @@ export async function render(container) {
   container.innerHTML = `
     <div class="page-header">
       <div class="page-header-text">
-        <h1>Warehouse & Stock Inventory</h1>
-        <p class="muted">Track product units, restock metrics, and vendor supply lines.</p>
+        <h1>Inventory</h1>
+        <p class="muted">Find products, update quantities and check stock against alert levels.</p>
       </div>
       <div class="page-header-actions">
         <button id="btn-export-csv" class="btn btn-outline">
@@ -352,6 +352,14 @@ function applyFilters() {
       </tr>
     `;
   }).join('');
+
+  const labels=['Select','SKU','Product','Category','Unit cost','Available','Alert level','Status','Actions']
+  for(const row of tbody.rows) {
+    Array.from(row.cells).forEach((cell,index)=>cell.dataset.label=labels[index])
+    const name=row.cells[1].textContent
+    row.querySelector('.td-row-select').setAttribute('aria-label','Select '+name)
+    row.querySelector('.kebab-btn').setAttribute('aria-label','Actions for '+name)
+  }
 
   // Row selection handler
   tbody.querySelectorAll('.td-row-select').forEach(cb => {

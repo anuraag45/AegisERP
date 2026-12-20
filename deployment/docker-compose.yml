@@ -3,10 +3,12 @@ services:
     build:
       context: ..
       dockerfile: deployment/Dockerfile
+    stop_grace_period: 260s
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:8080"
     environment:
+      AEGIS_PUBLIC_ORIGIN: ${AEGIS_PUBLIC_ORIGIN:-http://localhost:8080}
       AEGIS_PG_HOST: aegis_db
       AEGIS_PG_PASSWORD: ${AEGIS_PG_PASSWORD:?Set a unique database password}
       AEGIS_INITIAL_PASSWORD: ${AEGIS_INITIAL_PASSWORD:?Set an initial admin password}

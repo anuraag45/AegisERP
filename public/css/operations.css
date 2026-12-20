@@ -1,0 +1,95 @@
+:root{--color-bg-base:214,30%,97%;--color-border-default:215,22%,84%;--sidebar-text:215,23%,77%;--sidebar-section-label:216,24%,68%}
+.main-wrapper,.content-viewport,.card,.table-container,.ops,.ops-paper{min-width:0;max-width:100%}
+.content-viewport{overflow:auto}
+body .page-header{align-items:center;gap:1rem;flex-wrap:wrap}
+body .page-header h1{letter-spacing:-.035em}
+body .page-header-actions,.ops-actions,.command-bar,.command-bar-filters{display:flex;gap:8px;flex-wrap:wrap;max-width:100%}
+body .data-table th{font-size:12px;text-transform:none;letter-spacing:0;color:#51647d;background:#f6f8fb;white-space:nowrap}
+body .data-table td,body .data-table th{padding:15px 18px;font-variant-numeric:tabular-nums}
+body .data-table tr:last-child td{border-bottom:none}
+body .table-container{overflow:auto}
+body .data-table tbody tr:hover{background:#f4f8ff}
+.ops{display:grid;gap:20px}
+.ops .page-header{margin:0}
+.ops-paper,.ops-ask{background:white;border:1px solid #d8e0ec;border-radius:9px;overflow:hidden}
+.ops-ask{padding:18px 22px;border-left:3px solid #2d5fbe}
+.ops-ask label{font-weight:600;font-size:15px}
+.ops-ask>div{display:flex;margin:10px 0;gap:10px}
+.ops-ask input{min-width:0;flex:1}
+.ops-ask button{min-width:85px}
+.ops-ask p,.ops .muted{color:#50617a;line-height:1.55}
+.ops-tabs{display:flex;gap:22px;border-bottom:1px solid #ced8e5;flex-wrap:wrap}
+.ops-tab{font:inherit;border:none;background:none;color:#52617a;font-weight:600;padding:10px 1px 14px;cursor:pointer;border-bottom:2px solid transparent}
+.ops-tab[aria-pressed=true],.ops-tab:hover{color:#214fa6;border-bottom-color:currentColor}
+.ops-paper header{display:flex;align-items:center;justify-content:space-between;padding:18px}
+.ops-paper h2{font-size:17px}
+.ops-paper header span{color:#52617a}
+.ops-msg:empty{display:none}
+.ops-msg{background:#edf3ff;color:#1c448d;border-radius:6px;padding:12px 16px}
+.ops-qty{display:inline-block;min-width:27px;text-align:center;padding:4px 7px;color:#7b4b04;background:#fff2d9;border-radius:4px;font-weight:600}
+.ops-qty.depleted{background:#ffe6e4;color:#922f27}
+.ops-empty{padding:36px 18px;color:#52617a}
+.ops dialog{border:none;padding:0;border-radius:10px;width:min(490px,94vw);max-height:90dvh;color:#152439;margin:auto;box-shadow:0 18px 48px #101f3944}
+.ops dialog::backdrop{background:#14253f66}
+.ops-dialog{padding:26px;display:grid;gap:20px;position:relative}
+.ops-dialog form,.ops-dialog label{display:grid;gap:10px}
+.ops-dialog form{gap:18px}
+.ops-dialog label[hidden],.ops button[hidden]{display:none}
+.ops-dialog h2{font-size:19px;padding-right:55px}
+.ops-dialog dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid #dae2eb;padding:18px 0}
+.ops-dialog dd{font-weight:600;margin:0;text-align:right;overflow-wrap:anywhere}
+.ops-close{position:absolute;top:18px;right:14px}
+.ops-checks{max-height:52dvh;overflow:auto}
+.ops [type=button],.ops button{transition:color .16s,background-color .16s}
+.ops[aria-busy=true] button{pointer-events:none;opacity:.6}
+body :focus-visible{outline:3px solid #4e85da;outline-offset:2px}
+#nav-toggle,#nav-dismiss{display:none}
+@media(max-width:768px){
+  aside.sidebar{left:-260px;visibility:hidden;z-index:1000}
+  aside.sidebar.mobile-open{visibility:visible;width:min(270px,85vw)}
+  #nav-toggle{display:block;padding:8px 11px}
+  #nav-dismiss:not([hidden]){display:block;position:fixed;inset:0;background:#101e3655;z-index:999;border:0}
+  .topbar .header-search{width:auto;flex:1;min-width:0}
+  .topbar .header-search input{min-width:0;width:100%}
+  body .topbar{gap:10px;padding:10px 14px;height:auto}
+  body .user-details,.topbar #connection-status-badge{display:none}
+  body .nav-item a{min-height:41px}
+  .sidebar.mobile-open .sidebar-tenant-select{display:block}
+  .content-viewport .command-bar-search,.content-viewport .command-bar-filters{min-width:0!important;width:100%}
+  .command-bar-filters>*{max-width:100%;min-width:0!important}
+  .command-bar-filters select{flex:1;min-width:94px!important}
+  .ops{gap:16px}
+  .ops .page-header h1{font-size:23px}
+  .ops .ops-ask{padding:14px}
+  .ops-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .ops-tab,.ops .btn{min-height:41px}
+  .ops-tab[aria-pressed=true]{background:#e7effd}
+  .ops-paper table,.ops-paper tbody,.ops-paper tr{display:block;width:100%;min-width:0}
+  .ops-paper thead{display:none}
+  .ops-paper tr{padding:12px 16px;border-top:1px solid #d8e0ec}
+  .ops-paper .data-table td{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border:0;gap:12px;white-space:normal;overflow-wrap:anywhere}
+  .ops-paper td:before{content:attr(data-label);color:#52617a;flex:none}
+  .ops-paper td[data-label=Action]:before{display:none}
+  .ops-paper td button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+#audit-table-body td:nth-child(7){min-width:240px;max-width:340px;white-space:normal;overflow-wrap:anywhere}
+#audit-table-body td:nth-child(5){max-width:160px;white-space:normal;overflow-wrap:anywhere}
+#audit-table-body .badge{white-space:normal}
+#inventory-table-body tr:last-child .kebab-menu{bottom:32px;top:auto!important}
+@media(max-width:768px){
+  .data-table:has(:is(#inventory-table-body,#audit-table-body)),:is(#inventory-table-body,#audit-table-body),:is(#inventory-table-body,#audit-table-body) tr{display:block;width:100%;min-width:0}
+  .data-table:has(:is(#inventory-table-body,#audit-table-body)) thead{display:none}
+  :is(#inventory-table-body,#audit-table-body) tr{padding:12px 16px;border-top:1px solid #d8e0ec}
+  :is(#inventory-table-body,#audit-table-body) tr td[data-label]{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border:0;gap:12px;white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:none;text-align:right}
+  :is(#inventory-table-body,#audit-table-body) td[data-label]:before{content:attr(data-label);color:#52617a;flex:none}
+  #inventory-table-body .kebab-btn{min-width:44px;min-height:40px}
+  .command-bar-filters>div{width:100%}
+  .command-bar-filters>div select{flex:1 1 auto}
+}
+
+@media (max-width: 560px){
+  .command-bar-filters:has(#audit-filter-action) select{flex:1 0 100%}
+  .command-bar-filters:has(#audit-filter-action) div select{flex:1 1 0}
+}
