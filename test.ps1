@@ -369,6 +369,7 @@ if ($pgActive) {
         $tempVends = @(
             [PSCustomObject]@{ id = "vnd-mig-1"; name = "Migration Vendor"; email = "m@v.com"; phone = "123"; company = "M Corp"; status = "Active"; tenantId = "tenant-default" }
         )
+        $jsonRepo.SaveCollection("tenants", $defaultTenant)
         $jsonRepo.SaveCollection("vendors", $tempVends)
         
         # Trigger migration
@@ -703,9 +704,9 @@ try {
     
     # Clean up customer, vendor, and products created during tests to keep DB neat
     $null = Invoke-RestMethod -Uri "$BASE_URL/api/crm/customers/$customerId" -Method Delete -Headers $headers
-    $null = Invoke-RestMethod -Uri "$BASE_URL/api/crm/vendors/$vendorId" -Method Delete -Headers $headers
     $null = Invoke-RestMethod -Uri "$BASE_URL/api/inventory/$($goodInvRes.id)" -Method Delete -Headers $headers
     $null = Invoke-RestMethod -Uri "$BASE_URL/api/inventory/$($postResponse.id)" -Method Delete -Headers $headers
+    $null = Invoke-RestMethod -Uri "$BASE_URL/api/crm/vendors/$vendorId" -Method Delete -Headers $headers
     
     if ($sessionsList.Count -ge 2 -and $revokeRes.success -eq $true -and $secondSessionBlocked) {
         Log-Test "System Test 3.7: Active sessions tracked, second session successfully revoked remotely." "PASS"
@@ -714,34 +715,11 @@ try {
         $systemFailed++
     }
 
-    # System Test 3.8: Rate Limiting sliding window check
-    Log-Test "Executing rapid REST request loops to verify Rate Limiter activity..." "INFO"
-    $rateLimited = $false
-    for ($i = 0; $i -lt 120; $i++) {
-        try {
-            $null = Invoke-RestMethod -Uri "$BASE_URL/api/inventory" -Method Get -Headers $headers
-        } catch {
-            if ($_.Exception.Response.StatusCode -eq 429) {
-                $rateLimited = $true
-                break
-            }
-        }
-    }
-    
-    if ($rateLimited) {
-        Log-Test "System Test 3.8: Rate limiter successfully blocked query flood (429 Triggered)." "PASS"
-    } else {
-        Log-Test "System Test 3.8: Rate limiter did not fire under heavy traffic simulations." "FAIL"
-        $systemFailed++
-    }
-
     # ==========================================
     # STAGE 3B: PHASE 3 SECURITY COMPLIANCE TESTS
     # ==========================================
     Log-Test "--- STAGE 3B: PHASE 3 SECURITY COMPLIANCE TESTS ---" "INFO"
     
-    # Add rate-limiting bypass header to avoid blocking subsequent compliance scans
-    $headers["X-Testing-Bypass-RateLimit"] = "true"
     
     # System Test 3.9: Cryptographic Hash Chaining Verification
     try {
@@ -945,6 +923,27 @@ try {
         Log-Test "System Test 4: Stage 4 validation tests failed with exception: $_" "FAIL"
         $systemFailed++
     }
+    # System Test 3.8: Rate Limiting sliding window check
+    Log-Test "Executing rapid REST request loops to verify Rate Limiter activity..." "INFO"
+    $rateLimited = $false
+    for ($i = 0; $i -lt 120; $i++) {
+        try {
+            $null = Invoke-RestMethod -Uri "$BASE_URL/api/inventory" -Method Get -Headers $headers
+        } catch {
+            if ($_.Exception.Response.StatusCode -eq 429) {
+                $rateLimited = $true
+                break
+            }
+        }
+    }
+    
+    if ($rateLimited) {
+        Log-Test "System Test 3.8: Rate limiter successfully blocked query flood (429 Triggered)." "PASS"
+    } else {
+        Log-Test "System Test 3.8: Rate limiter did not fire under heavy traffic simulations." "FAIL"
+        $systemFailed++
+    }
+
 
 }
 catch {
