@@ -93,3 +93,41 @@ body :focus-visible{outline:3px solid #4e85da;outline-offset:2px}
   .command-bar-filters:has(#audit-filter-action) select{flex:1 0 100%}
   .command-bar-filters:has(#audit-filter-action) div select{flex:1 1 0}
 }
+
+/* Purchasing desk */
+.ops {font-variant-numeric:tabular-nums}
+.ops .page-header h1 {font-size:clamp(22px,2vw,30px)}
+.ops .ops-ask {background:#e6effe;border:1px solid #bbceee;border-radius:4px}
+.ops .ops-ask input {background:#fff}
+.ops .ops-paper {border-radius:4px;border:1px solid #c4cfde;box-shadow:none}
+.ops .ops-paper header {background:#203853;color:white;padding:13px 16px}
+.ops .ops-paper header :is(h2,span) {color:inherit}
+.ops .ops-paper header span {font:13px Consolas,monospace}
+.ops .ops-paper tr:nth-child(even) {background:#f4f7fb}
+.ops .ops-paper tbody tr:is(:hover,:focus-within) {background:#e3efff}
+.ops .ops-paper td:first-child {font:600 14px Consolas,monospace}
+.ops .ops-paper .btn-outline {background:#fff;border-color:#8caad2;color:#174c9d}
+.ops .ops-paper .btn-outline:hover {background:#144c9f;color:white}
+.ops .ops-tabs {gap:8px 20px}
+.ops .ops-paper .btn-sm {min-height:34px;font-size:13px}
+.ops .ops-tabs button {border-radius:3px 3px 0 0}
+.ops dialog {
+  inset:0 0 0 auto;margin:0;width:min(440px,100vw);max-width:100vw;
+  height:100dvh;max-height:100dvh;border-radius:0;overflow:auto;
+}
+.ops dialog::backdrop {background:#12284255}
+.ops-dialog {padding:clamp(18px,2.2vw,34px);gap:24px;border-top:5px solid #2563c7}
+.ops-dialog h2 {font-size:24px;letter-spacing:-.035em}
+.ops-dialog dl {gap:0;border:0;padding:0}
+.ops-dialog :is(dt,dd) {border-bottom:1px solid #d8e0ec;padding:14px 0}
+.ops-dialog dt {color:#485976}
+.ops-dialog dd {font-family:Consolas,monospace}
+.ops-dialog p.muted {padding:14px;background:#e9f2ff;color:#194782;border-left:3px solid #2762ac}
+.ops-dialog .btn-primary {min-height:46px;justify-content:center}
+@media(min-width:900px){
+  .ops .ops-ask {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 22px;padding:12px 16px}
+  .ops .ops-ask > div {margin:0}
+  .ops .ops-ask p {grid-column:2;margin:0}
+  .ops .data-table :is(td,th) {padding:9px 16px;font-size:14px}
+  .ops .data-table th {font-size:12px;background:#e6edf6}
+}
