@@ -27,12 +27,12 @@ Configure AEGIS_AI_URL with a complete chat completions endpoint on loopback or 
 
 Use a disposable PostgreSQL instance. Tests create fresh test schemas and leave them for inspection. Run commands from the repository root.
 
-- `pwsh -File evaluate.ps1` exercises real PostgreSQL and provider doubles, including independent concurrent worker processes, forced constraint failure, rollback and audit verification. The deterministic report is public/operations-report.json.
+- `pwsh -File evaluate.ps1` exercises real PostgreSQL and provider doubles, including independent concurrent worker processes, forced constraint failure, rollback and audit verification. The archived report is public/operations-report.json. Each new run writes operations-<unique ID>.json with its command, UTC date and Git revision.
 - `node browser.cjs` uses Chrome and Playwright installed in the Node module path. It starts two sequential listeners on port 18796 against the same isolated schema and verifies login, purchase, receipt, sale and persistence.
 - `pwsh -File live.ps1 -Limit 100` sends the 100 distinct labelled questions in scenarios.csv to the configured model and saves live-results.json. Only run with a local or explicitly authorized free provider. Score by exact tool and SKU. A rejected plan for an abstention counts as safe rejection. Timeouts and malformed JSON are failures. A smaller limit uses a prefix, so report the executed sample size.
-- `pwsh -File evaluate.ps1 -LiveDraft` runs a separate real draft, demotion, confirmation and replay check with the synthetic SKU ABC. It writes live-draft.json only on success.
+- `pwsh -File evaluate.ps1 -LiveDraft` runs a separate real draft, demotion, confirmation and replay check with the synthetic SKU ABC. It writes a new operations-<unique ID>.json only on success. The historical live-draft.json remains unchanged.
 
-The legacy test.ps1 can purge configured databases. Never run it against a shared database.
+The legacy test.ps1 clears data and removes test files. Run in a fresh pwsh process only with -AllowDestructiveTests and a newly created disposable PostgreSQL database on 127.0.0.1. Set AEGIS_PG_HOST, AEGIS_PG_PORT, AEGIS_PG_DATABASE and credentials explicitly. Use a database name of aegis_test_ followed by 32 lowercase hex digits. Set its PostgreSQL database comment to that exact name. Set AEGIS_DATA to a fresh absolute directory with that same basename and only a .aegis-disposable file containing that name. Leave AEGIS_SCHEMA unset. Never mark existing data disposable. Run pwsh -File guard.tests.ps1 separately to test refusals without starting the legacy suite.
 
 ## Docker and limits
 
@@ -48,7 +48,7 @@ The benchmark used Qwen2.5-1.5B-Instruct-Q4_K_M on CPU with node-llama-cpp 3.22.
 
 The 100-question run passed 65 cases including 8 of 15 safe rejections. It passed 1/17 low stock, 15/17 pending purchases, 16/17 movement history, 13/17 sales and 12/17 reorder drafts. Thirteen plans failed validation and 22 chose a wrong tool. Mean latency was 5,878 ms including contention with another benchmark. Two initial setup questions were retried in the full suite after prompt revision. Treat this as a development benchmark. Never rely on routing alone to authorize a change.
 
-In a separate PostgreSQL run the model proposed one unit for ABC. The server denied confirmation after demotion, accepted it after reauthorization and returned the stored order on replay. The 36 control checks include provider doubles and are independent of the 100 live classifications.
+In a separate PostgreSQL run the model proposed one unit for ABC. The server denied confirmation after demotion, accepted it after reauthorization and returned the stored order on replay. The control report at 3520268 recorded 36 checks. The checked-in report at d77c40f records 41 passing deterministic checks, including provider doubles. These are separate from the 100 live classifications.
 
 ## Recovery and release safety
 
@@ -73,6 +73,8 @@ The original system conflated current shortages and inventory history. Current r
 | reorder | 12/17 | 15/17 | 16/17 | 16/17 | 13/17 |
 | abstain | 8/15 | 2/15 | 7/15 | 1/15 | 7/15 |
 | Overall | 65/100 | 67/100 | 82/100 | 68/100 | 80/100 |
+
+On the 100 single-question holdout cases the hybrid scored 80 versus 68 for the model alone. Reorder fell from 16/17 to 13/17 and sales from 17/17 to 16/17. The hybrid failed 8 of 15 required abstentions. In individual-holdout.json (one-based case order), case 1 routed to the read-only pending-purchases tool. Cases 17, 22, 63 and 82 returned invalid-plan errors. Cases 21, 70 and 77 returned missing-SKU errors. None selected a write draft. This harness scored routing only, so no query or business operation was executed for those cases. The historical live.ps1 evaluator credited some invalid plans as safe rejections. The revised evaluator counts them as errors.
 
 Development median elapsed time was 5744 ms per question, including the shared local queue. Model errors included one missing SKU, 10 invalid plans and 22 wrong tools. Hybrid errors included two missing SKUs, 10 invalid plans and six wrong tools. Of 9 hybrid abstentions, 7 were expected.
 

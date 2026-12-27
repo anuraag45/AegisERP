@@ -1583,15 +1583,6 @@ function Check-RateLimit {
     # Normalize IPv6 loopback to IPv4 for consistent tracking
     if ($IP -eq '::1') { $IP = '127.0.0.1' }
     
-    # Secure dynamic bypass for rapid compliance scanning under test context
-    $callerRequest = Get-Variable -Name "Request" -Scope 1 -ErrorAction SilentlyContinue
-    if ($null -ne $callerRequest) {
-        $reqVal = $callerRequest.Value
-        if ($null -ne $reqVal -and $null -ne $reqVal.Headers["X-Testing-Bypass-RateLimit"]) {
-            return $true
-        }
-    }
-    
     $now = Get-Date
     $limitWindowSec = 60
     $maxRequests = 100

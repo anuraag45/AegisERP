@@ -1,4 +1,6 @@
 param([switch]$LiveDraft)
+$reportPath=Join-Path $PSScriptRoot ("operations-"+[guid]::NewGuid().ToString('N')+".json")
+$provenance=@{date=[datetime]::UtcNow.ToString('o');commit=(git -C $PSScriptRoot rev-parse HEAD);command="pwsh -File evaluate.ps1"+$(if($LiveDraft){' -LiveDraft'})}
 $liveUrl=$env:AEGIS_AI_URL
 $liveModel=$env:AEGIS_AI_MODEL
 $ErrorActionPreference = 'Stop'
@@ -74,7 +76,7 @@ if ($LiveDraft) {
     $null=Save-Collection users @($admin)
     check 'live draft confirmed' {(op $approval).rows[0].status -eq 'pending'}
     check 'live draft replay' {(op $approval).replay}
-    @{model=$liveModel;ms=$latency;sku='ABC';tool='reorder';units=1;confirmed=$true;demotionBlocked=$true;replay=$true} | ConvertTo-Json | Set-Content "$PSScriptRoot/live-draft.json"
+    @{provenance=$provenance;model=$liveModel;ms=$latency;sku='ABC';tool='reorder';units=1;confirmed=$true;demotionBlocked=$true;replay=$true} | ConvertTo-Json | Set-Content -LiteralPath $reportPath
     return
 }
 $env:AEGIS_AI_MODEL='synthetic-test-double'
@@ -135,5 +137,6 @@ foreach ($process in $workers) {if (!$process.WaitForExit(90000) -or $process.Ex
 check 'two concurrent sales' {((Get-Content "$env:AEGIS_DATA/*.result"|Sort-Object) -join ',') -eq 'committed,denied'}
 check 'no overselling' {(queryDb "SELECT quantity FROM inventory WHERE id='1'") -eq 1}
 check 'concurrent chain' {(Verify-AuditLogChain).verified}
-@{mode='Deterministic checks and provider doubles only';passed=$tests.Count;tests=$tests} | ConvertTo-Json -Depth 5 | Set-Content "$PSScriptRoot/public/operations-report.json"
+@{provenance=$provenance;mode='Deterministic checks and provider doubles only';passed=$tests.Count;tests=$tests} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $reportPath
+"Report: $reportPath"
 "$($tests.Count) passed"

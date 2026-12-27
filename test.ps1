@@ -1,3 +1,11 @@
+#Requires -Version 7.6
+param([switch]$AllowDestructiveTests)
+$ErrorActionPreference='Stop'
+. "$PSScriptRoot/test-guard.ps1"
+Assert-TestTarget $AllowDestructiveTests.IsPresent
+$env:AEGIS_STORAGE_ENGINE='postgres'
+$env:AEGIS_AI_URL=$null
+$env:AEGIS_SCHEMA='test_'+[guid]::NewGuid().ToString('N')
 # AegisERP Automated Verification and Hardening Suite
 # Performs Unit, Integration, and full REST API System Testing.
 
@@ -193,9 +201,9 @@ try {
     
     # Clean up test collection
     $colPath = Get-CollectionPath $testCollection
-    if (Test-Path $colPath) { Remove-Item $colPath -Force }
+    if (Test-Path $colPath) { Remove-Item -LiteralPath $colPath -Force }
     $bakPath = Join-Path $DB_DIR "backups\$testCollection.bak"
-    if (Test-Path $bakPath) { Remove-Item $bakPath -Force }
+    if (Test-Path $bakPath) { Remove-Item -LiteralPath $bakPath -Force }
 } catch {
     Log-Test "Integration Test 2.1: Failed with exception: $_" "FAIL"
     $integrationFailed++
@@ -228,9 +236,9 @@ try {
     
     # Clean up sessions database to keep neat
     $sessFile = Join-Path $APP_DATA_DIR "sessions.json"
-    if (Test-Path $sessFile) { Remove-Item $sessFile -Force }
+    if (Test-Path $sessFile) { Remove-Item -LiteralPath $sessFile -Force }
     $sessBak = Join-Path $APP_DATA_DIR "sessions.bak"
-    if (Test-Path $sessBak) { Remove-Item $sessBak -Force }
+    if (Test-Path $sessBak) { Remove-Item -LiteralPath $sessBak -Force }
 } catch {
     Log-Test "Integration Test 2.2: Failed with exception: $_" "FAIL"
     $integrationFailed++
@@ -275,23 +283,14 @@ try {
     Import-PostgreSqlDriver
     
     # 2. Check if a local PostgreSQL database is running and accessible
-    $pgHost = if ($null -ne $env:AEGIS_PG_HOST) { $env:AEGIS_PG_HOST } else { "localhost" }
-    $port = if ($null -ne $env:AEGIS_PG_PORT) { $env:AEGIS_PG_PORT } else { "5432" }
-    $db = if ($null -ne $env:AEGIS_PG_DATABASE) { $env:AEGIS_PG_DATABASE } else { "aegis_erp" }
-    $user = if ($null -ne $env:AEGIS_PG_USER) { $env:AEGIS_PG_USER } else { "postgres" }
-    $pass = if ($null -ne $env:AEGIS_PG_PASSWORD) { $env:AEGIS_PG_PASSWORD } else { "Admin@123" }
-    
-    $connStr = "Server=$pgHost;Port=$port;Database=postgres;User Id=$user;Password=$pass;Timeout=2;"
-    $conn = New-Object Npgsql.NpgsqlConnection($connStr)
-    $conn.Open()
-    $conn.Close()
+    $pgHost=$env:AEGIS_PG_HOST
+    $port=$env:AEGIS_PG_PORT
+    $conn=New-DatabaseConnection
+    try { $conn.Open() } finally { $conn.Dispose() }
     $pgActive = $true
     Log-Test "PostgreSQL server detected on ${pgHost}:${port}. Running PostgreSQL integration checks..." "INFO"
 }
-catch {
-    Log-Test "PostgreSQL database is not running or accessible. Bypassing PostgreSQL tests." "INFO"
-}
-
+catch {throw 'Disposable PostgreSQL connection failed'}
 if ($pgActive) {
     try {
         # Test 2B.1: PostgreSQL repository initialization
@@ -370,6 +369,7 @@ if ($pgActive) {
         $tempVends = @(
             [PSCustomObject]@{ id = "vnd-mig-1"; name = "Migration Vendor"; email = "m@v.com"; phone = "123"; company = "M Corp"; status = "Active"; tenantId = "tenant-default" }
         )
+        $jsonRepo.SaveCollection("tenants", $defaultTenant)
         $jsonRepo.SaveCollection("vendors", $tempVends)
         
         # Trigger migration
@@ -403,14 +403,6 @@ if ($pgActive) {
 Log-Test "--- STAGE 3: REST API SYSTEM TESTING ---" "INFO"
 $systemFailed = 0
 
-# Preemptively clean up any lingering local TCP ports matching 8080
-$lingering = Get-NetTCPConnection -LocalPort $TEST_PORT -ErrorAction SilentlyContinue
-if ($lingering) {
-    Log-Test "Cleaning up lingering process on port $TEST_PORT..." "INFO"
-    Stop-Process -Id $lingering.OwningProcess -Force -ErrorAction SilentlyContinue
-    Start-Sleep -Seconds 2
-}
-
 # Pre-flight: Purge PostgreSQL database if active to clean up any leftover stage 2B logs/records BEFORE starting the server
 if ($pgActive) {
     $pgRepo = [PostgreSqlRepository]::new()
@@ -435,14 +427,15 @@ Log-Test "Launching live server instance in background on port $TEST_PORT for Sy
 $env:AEGIS_PORT = $TEST_PORT
 $env:AEGIS_TEST_CONTEXT = "true"
 $env:AEGIS_INITIAL_PASSWORD = [guid]::NewGuid().ToString()
-$serverProcess = Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$serverFile`"" -WorkingDirectory $BasePath -RedirectStandardOutput (Join-Path $BasePath "server_test.log") -RedirectStandardError (Join-Path $BasePath "server_test_err.log") -PassThru
+$serverProcess = Start-Process pwsh -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$serverFile`"" -WorkingDirectory $BasePath -RedirectStandardOutput (Join-Path $DB_DIR "server_test.log") -RedirectStandardError (Join-Path $DB_DIR "server_test_err.log") -PassThru
 
 # Wait for HttpListener to bind (longer wait to avoid race)
 Start-Sleep -Seconds 5
+if ($serverProcess.HasExited) {throw "Test listener failed to start"}
 
 try {
     # Pre-flight: Ensure admin user has MFA disabled (may be dirty from previous test runs)
-    $usersFile = Join-Path $BasePath "database\users.json"
+    $usersFile = Join-Path $DB_DIR "users.json"
     if (Test-Path $usersFile) {
         $usersRaw = Get-Content $usersFile -Raw -Encoding UTF8
         $users = ConvertFrom-Json $usersRaw
@@ -462,7 +455,7 @@ try {
     }
 
     # Self-healing test data pre-flight purge
-    $invFile = Join-Path $BasePath "database\app_data\inventory.json"
+    $invFile = Join-Path $DB_DIR "app_data\inventory.json"
     if (Test-Path $invFile) {
         $invRaw = Get-Content $invFile -Raw -Encoding UTF8
         if (-not [string]::IsNullOrWhiteSpace($invRaw)) {
@@ -473,7 +466,7 @@ try {
         }
     }
     
-    $vendFile = Join-Path $BasePath "database\app_data\vendors.json"
+    $vendFile = Join-Path $DB_DIR "app_data\vendors.json"
     if (Test-Path $vendFile) {
         $vendRaw = Get-Content $vendFile -Raw -Encoding UTF8
         if (-not [string]::IsNullOrWhiteSpace($vendRaw)) {
@@ -484,7 +477,7 @@ try {
         }
     }
     
-    $custFile = Join-Path $BasePath "database\app_data\customers.json"
+    $custFile = Join-Path $DB_DIR "app_data\customers.json"
     if (Test-Path $custFile) {
         $custRaw = Get-Content $custFile -Raw -Encoding UTF8
         if (-not [string]::IsNullOrWhiteSpace($custRaw)) {
@@ -711,9 +704,9 @@ try {
     
     # Clean up customer, vendor, and products created during tests to keep DB neat
     $null = Invoke-RestMethod -Uri "$BASE_URL/api/crm/customers/$customerId" -Method Delete -Headers $headers
-    $null = Invoke-RestMethod -Uri "$BASE_URL/api/crm/vendors/$vendorId" -Method Delete -Headers $headers
     $null = Invoke-RestMethod -Uri "$BASE_URL/api/inventory/$($goodInvRes.id)" -Method Delete -Headers $headers
     $null = Invoke-RestMethod -Uri "$BASE_URL/api/inventory/$($postResponse.id)" -Method Delete -Headers $headers
+    $null = Invoke-RestMethod -Uri "$BASE_URL/api/crm/vendors/$vendorId" -Method Delete -Headers $headers
     
     if ($sessionsList.Count -ge 2 -and $revokeRes.success -eq $true -and $secondSessionBlocked) {
         Log-Test "System Test 3.7: Active sessions tracked, second session successfully revoked remotely." "PASS"
@@ -722,34 +715,11 @@ try {
         $systemFailed++
     }
 
-    # System Test 3.8: Rate Limiting sliding window check
-    Log-Test "Executing rapid REST request loops to verify Rate Limiter activity..." "INFO"
-    $rateLimited = $false
-    for ($i = 0; $i -lt 120; $i++) {
-        try {
-            $null = Invoke-RestMethod -Uri "$BASE_URL/api/inventory" -Method Get -Headers $headers
-        } catch {
-            if ($_.Exception.Response.StatusCode -eq 429) {
-                $rateLimited = $true
-                break
-            }
-        }
-    }
-    
-    if ($rateLimited) {
-        Log-Test "System Test 3.8: Rate limiter successfully blocked query flood (429 Triggered)." "PASS"
-    } else {
-        Log-Test "System Test 3.8: Rate limiter did not fire under heavy traffic simulations." "FAIL"
-        $systemFailed++
-    }
-
     # ==========================================
     # STAGE 3B: PHASE 3 SECURITY COMPLIANCE TESTS
     # ==========================================
     Log-Test "--- STAGE 3B: PHASE 3 SECURITY COMPLIANCE TESTS ---" "INFO"
     
-    # Add rate-limiting bypass header to avoid blocking subsequent compliance scans
-    $headers["X-Testing-Bypass-RateLimit"] = "true"
     
     # System Test 3.9: Cryptographic Hash Chaining Verification
     try {
@@ -872,6 +842,7 @@ try {
         Log-Test "Initiating dynamic database hot backup..." "INFO"
         $backupRes = Invoke-RestMethod -Uri "$BASE_URL/api/audit/backup" -Method Post -Headers $headers
         $backupName = $backupRes.backupName
+        if ($backupName -isnot [string] -or $backupName -cnotmatch '\Abackup_[0-9]{8}_[0-9]{6}\z') {throw 'Unsafe backup name'}
         
         # Verify backup manifest exists
         $backupBaseDir = Join-Path $global:DB_DIR "backups"
@@ -915,7 +886,7 @@ try {
         }
         
         # Clean up backup files to keep database neat
-        if (Test-Path $backupDir) { Remove-Item $backupDir -Recurse -Force }
+        if (Test-Path $backupDir) { Remove-Item -LiteralPath $backupDir -Recurse -Force }
     } catch {
         Log-Test "System Test 3.13: Failed with exception: $_" "FAIL"
         $systemFailed++
@@ -952,6 +923,27 @@ try {
         Log-Test "System Test 4: Stage 4 validation tests failed with exception: $_" "FAIL"
         $systemFailed++
     }
+    # System Test 3.8: Rate Limiting sliding window check
+    Log-Test "Executing rapid REST request loops to verify Rate Limiter activity..." "INFO"
+    $rateLimited = $false
+    for ($i = 0; $i -lt 120; $i++) {
+        try {
+            $null = Invoke-RestMethod -Uri "$BASE_URL/api/inventory" -Method Get -Headers $headers
+        } catch {
+            if ($_.Exception.Response.StatusCode -eq 429) {
+                $rateLimited = $true
+                break
+            }
+        }
+    }
+
+    if ($rateLimited) {
+        Log-Test "System Test 3.8: Rate limiter successfully blocked query flood (429 Triggered)." "PASS"
+    } else {
+        Log-Test "System Test 3.8: Rate limiter did not fire under heavy traffic simulations." "FAIL"
+        $systemFailed++
+    }
+
 
 }
 catch {
@@ -963,12 +955,6 @@ finally {
     Log-Test "Shutting down background test server process..." "INFO"
     if ($null -ne $serverProcess) {
         $serverProcess | Stop-Process -Force -ErrorAction SilentlyContinue
-    }
-    
-    # Also clean up any lingering local TCP ports matching test port if needed
-    $proc = Get-NetTCPConnection -LocalPort $TEST_PORT -ErrorAction SilentlyContinue
-    if ($proc) {
-        Stop-Process -Id $proc.OwningProcess -Force -ErrorAction SilentlyContinue
     }
     
     # Clean up environment variables

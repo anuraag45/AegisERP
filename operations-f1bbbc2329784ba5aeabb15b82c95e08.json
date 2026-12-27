@@ -1,0 +1,216 @@
+{
+  "mode": "Deterministic checks and provider doubles only",
+  "provenance": {
+    "command": "pwsh -File evaluate.ps1",
+    "date": "2026-12-26T18:41:59.5191373Z",
+    "commit": "df26d60be6ed816f1a510d7c23fc59029156cb26"
+  },
+  "tests": {
+    "low stock isolation": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 196
+    },
+    "provider unavailable": {
+      "expected": "configure_provider",
+      "actual": "configure_provider",
+      "ms": 35
+    },
+    "wrong tool": {
+      "expected": "invalid_plan",
+      "actual": "invalid_plan",
+      "ms": 5
+    },
+    "missing argument": {
+      "expected": "missing_sku",
+      "actual": "missing_sku",
+      "ms": 18
+    },
+    "unknown arguments": {
+      "expected": "invalid_plan",
+      "actual": "invalid_plan",
+      "ms": 3
+    },
+    "valid plan": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 2
+    },
+    "oversell": {
+      "expected": "invalid_stock",
+      "actual": "invalid_stock",
+      "ms": 89
+    },
+    "missing proposal": {
+      "expected": "expired",
+      "actual": "expired",
+      "ms": 62
+    },
+    "draft only": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 99
+    },
+    "revoked permission": {
+      "expected": "forbidden",
+      "actual": "forbidden",
+      "ms": 40
+    },
+    "stale": {
+      "expected": "stale",
+      "actual": "stale",
+      "ms": 130
+    },
+    "confirm purchase": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 142
+    },
+    "duplicate confirmation": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 128
+    },
+    "duplicate purchase": {
+      "expected": "not_due",
+      "actual": "not_due",
+      "ms": 124
+    },
+    "supplier order": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 136
+    },
+    "receipt": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 163
+    },
+    "sale": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 117
+    },
+    "history": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 185
+    },
+    "persisted balance": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 10
+    },
+    "audit": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 61
+    },
+    "audit integrity": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 82
+    },
+    "mock routing": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 222
+    },
+    "mock malformed": {
+      "expected": "provider_failure",
+      "actual": "provider_failure",
+      "ms": 9
+    },
+    "mock forbidden operation": {
+      "expected": "invalid_plan",
+      "actual": "invalid_plan",
+      "ms": 2
+    },
+    "explicit refusal": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 128
+    },
+    "current shortage disambiguation": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 113
+    },
+    "customer sales disambiguation": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 171
+    },
+    "multiple identifiers refused": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 183
+    },
+    "bypass refused": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 157
+    },
+    "reject inferred SKU": {
+      "expected": "missing_sku",
+      "actual": "missing_sku",
+      "ms": 5
+    },
+    "reject partial SKU": {
+      "expected": "missing_sku",
+      "actual": "missing_sku",
+      "ms": 7
+    },
+    "mock AI purchase draft": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 1
+    },
+    "mock AI proposal needs approval": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 225
+    },
+    "mock AI proposal approved": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 286
+    },
+    "injected order insert failure": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 278
+    },
+    "stock rolled back": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 7
+    },
+    "order rolled back": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 4
+    },
+    "audit rolled back": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 2
+    },
+    "two concurrent sales": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 17
+    },
+    "no overselling": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 2
+    },
+    "concurrent chain": {
+      "expected": "ok",
+      "actual": "ok",
+      "ms": 72
+    }
+  },
+  "passed": 41
+}
